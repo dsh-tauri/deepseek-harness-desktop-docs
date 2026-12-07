@@ -256,6 +256,122 @@ export const ReleaseDownloads = ({ lang = "zh-CN" }) => {
       ]
     },
     {
+      "tag": "nightly-20261206",
+      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/nightly-20261206",
+      "published": "2026-12-07T00:16:31Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_aarch64.AppImage",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly-20261206/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_aarch64.AppImage",
+          "size": "150 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_aarch64.dmg",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly-20261206/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_aarch64.dmg",
+          "size": "137 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_amd64.AppImage",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly-20261206/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_amd64.AppImage",
+          "size": "151 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_amd64.deb",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly-20261206/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_amd64.deb",
+          "size": "136 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_arm64-setup.exe",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly-20261206/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_arm64-setup.exe",
+          "size": "112 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_arm64.deb",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly-20261206/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_arm64.deb",
+          "size": "138 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_arm64_en-US.msi",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly-20261206/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_arm64_en-US.msi",
+          "size": "166 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_x64-setup.exe",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly-20261206/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_x64-setup.exe",
+          "size": "121 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_x64.dmg",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly-20261206/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_x64.dmg",
+          "size": "145 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_x64_en-US.msi",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly-20261206/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_x64_en-US.msi",
+          "size": "168 MB"
+        }
+      ]
+    },
+    {
+      "tag": "nightly",
+      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/nightly",
+      "published": "2026-10-08T01:03:01Z",
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_aarch64.AppImage",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_aarch64.AppImage",
+          "size": "150 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_aarch64.dmg",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_aarch64.dmg",
+          "size": "137 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_amd64.AppImage",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_amd64.AppImage",
+          "size": "151 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_amd64.deb",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_amd64.deb",
+          "size": "136 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_arm64-setup.exe",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_arm64-setup.exe",
+          "size": "112 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_arm64.deb",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_arm64.deb",
+          "size": "138 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_arm64_en-US.msi",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_arm64_en-US.msi",
+          "size": "166 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_x64-setup.exe",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_x64-setup.exe",
+          "size": "121 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_x64.dmg",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_x64.dmg",
+          "size": "145 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_x64_en-US.msi",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261206.gc95f3ff_x64_en-US.msi",
+          "size": "168 MB"
+        }
+      ]
+    },
+    {
       "tag": "v0.35.0-beta.1",
       "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.35.0-beta.1",
       "published": "2026-12-05T17:23:17Z",
@@ -372,64 +488,6 @@ export const ReleaseDownloads = ({ lang = "zh-CN" }) => {
         {
           "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_x64_en-US.msi",
           "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly-20261205/Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_x64_en-US.msi",
-          "size": "168 MB"
-        }
-      ]
-    },
-    {
-      "tag": "nightly",
-      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/nightly",
-      "published": "2026-10-08T01:03:01Z",
-      "prerelease": true,
-      "assets": [
-        {
-          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_aarch64.AppImage",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_aarch64.AppImage",
-          "size": "151 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_aarch64.dmg",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_aarch64.dmg",
-          "size": "137 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_amd64.AppImage",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_amd64.AppImage",
-          "size": "151 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_amd64.deb",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_amd64.deb",
-          "size": "137 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_arm64-setup.exe",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_arm64-setup.exe",
-          "size": "112 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_arm64.deb",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_arm64.deb",
-          "size": "138 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_arm64_en-US.msi",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_arm64_en-US.msi",
-          "size": "166 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_x64-setup.exe",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_x64-setup.exe",
-          "size": "121 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_x64.dmg",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_x64.dmg",
-          "size": "145 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_x64_en-US.msi",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly/Deepseek.Harness.Desktop_0.0.0-nightly.20261205.g1b2f380_x64_en-US.msi",
           "size": "168 MB"
         }
       ]
@@ -670,109 +728,6 @@ export const ReleaseDownloads = ({ lang = "zh-CN" }) => {
           "name": "Deepseek.Harness.Desktop_0.0.0-nightly.20261202.ge9b0716_x64_en-US.msi",
           "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/nightly-20261202/Deepseek.Harness.Desktop_0.0.0-nightly.20261202.ge9b0716_x64_en-US.msi",
           "size": "169 MB"
-        }
-      ]
-    },
-    {
-      "tag": "v0.34.1",
-      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.34.1",
-      "published": "2026-11-29T17:43:32Z",
-      "prerelease": false,
-      "assets": [
-        {
-          "name": "Deepseek.Harness.Android_0.34.1.apk",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Android_0.34.1.apk",
-          "size": "21.9 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.34.1_aarch64.AppImage",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_0.34.1_aarch64.AppImage",
-          "size": "151 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.34.1_aarch64.dmg",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_0.34.1_aarch64.dmg",
-          "size": "138 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.34.1_amd64.AppImage",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_0.34.1_amd64.AppImage",
-          "size": "151 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.34.1_amd64.deb",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_0.34.1_amd64.deb",
-          "size": "137 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.34.1_arm64-setup.exe",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_0.34.1_arm64-setup.exe",
-          "size": "113 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.34.1_arm64.deb",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_0.34.1_arm64.deb",
-          "size": "138 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.34.1_arm64_en-US.msi",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_0.34.1_arm64_en-US.msi",
-          "size": "167 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.34.1_x64-setup.exe",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_0.34.1_x64-setup.exe",
-          "size": "121 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.34.1_x64.dmg",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_0.34.1_x64.dmg",
-          "size": "145 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_0.34.1_x64_en-US.msi",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_0.34.1_x64_en-US.msi",
-          "size": "168 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_Bundle_0.34.1.deb",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_Bundle_0.34.1.deb",
-          "size": "262 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_Bundle_0.34.1.exe",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_Bundle_0.34.1.exe",
-          "size": "247 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_Bundle_0.34.1_aarch64.dmg",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_Bundle_0.34.1_aarch64.dmg",
-          "size": "320 MB"
-        },
-        {
-          "name": "Deepseek.Harness.Desktop_Bundle_0.34.1_x64.dmg",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.Desktop_Bundle_0.34.1_x64.dmg",
-          "size": "332 MB"
-        },
-        {
-          "name": "Deepseek.Harness.iOS_0.34.1_unsigned.ipa",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/Deepseek.Harness.iOS_0.34.1_unsigned.ipa",
-          "size": "13.3 MB"
-        },
-        {
-          "name": "SHA256SUMS-Android.txt",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/SHA256SUMS-Android.txt",
-          "size": null
-        },
-        {
-          "name": "SHA256SUMS-iOS.txt",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/SHA256SUMS-iOS.txt",
-          "size": null
-        },
-        {
-          "name": "THIRD_PARTY_NOTICES.md",
-          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.34.1/THIRD_PARTY_NOTICES.md",
-          "size": "3.84 KB"
         }
       ]
     }
