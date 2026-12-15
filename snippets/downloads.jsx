@@ -66,6 +66,26 @@ export const ReleaseDownloads = ({ lang = "zh-CN" }) => {
           "name": "Deepseek.Harness.Desktop_0.37.3_x64_en-US.msi",
           "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.37.3/Deepseek.Harness.Desktop_0.37.3_x64_en-US.msi",
           "size": "168 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_Bundle_0.37.3.deb",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.37.3/Deepseek.Harness.Desktop_Bundle_0.37.3.deb",
+          "size": "327 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_Bundle_0.37.3.exe",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.37.3/Deepseek.Harness.Desktop_Bundle_0.37.3.exe",
+          "size": "224 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_Bundle_0.37.3_aarch64.dmg",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.37.3/Deepseek.Harness.Desktop_Bundle_0.37.3_aarch64.dmg",
+          "size": "286 MB"
+        },
+        {
+          "name": "Deepseek.Harness.Desktop_Bundle_0.37.3_x64.dmg",
+          "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.37.3/Deepseek.Harness.Desktop_Bundle_0.37.3_x64.dmg",
+          "size": "297 MB"
         }
       ]
     },
