@@ -1,19 +1,19 @@
 ---
 title: CLI integration
-description: Verify the desktop-provided dsh command and understand PATH and shell configuration changes.
+description: Verify the dsh command provided by the desktop and understand PATH, Node, and shell changes.
 ---
 
-Release builds enable CLI integration by default. A lightweight `dsh` shim starts the Harness CLI using compatible system Node.js or the managed runtime.
+Release builds enable CLI integration by default and register a lightweight `dsh` shim. The shim uses a compatible system Node.js / npm; otherwise it falls back to the bundled Electron runtime in Node mode to run the Harness CLI.
 
 ## Verify the command
 
-After installation or setting changes, close old terminals and run this in a **new terminal process**:
+After installing or changing settings, close old terminals and run in a **new terminal process**:
 
 ```bash
 dsh --help
 ```
 
-Check which command your shell resolves:
+Check which command resolves:
 
 <Tabs>
   <Tab title="PowerShell">
@@ -32,20 +32,24 @@ Check which command your shell resolves:
 
 | Platform | Shim directory | Registration |
 | --- | --- | --- |
-| Windows | `%LOCALAPPDATA%\deepseek-harness\bin` | Changes user-level `PATH`, not system-level `PATH` |
-| macOS / Linux | `~/.local/bin` | Adds marked PATH blocks to managed shell startup files |
+| Windows | `%LOCALAPPDATA%\deepseek-harness\bin` | User-level `PATH`, not system `PATH` |
+| macOS / Linux | `~/.local/bin` | Adds a marked PATH block to managed shell startup files |
 
-Unix integration does not rewrite the entire shell configuration, but it does edit relevant startup files. Disabling integration removes the managed blocks. A detected user-installed command with the same name is preserved; shell resolution determines which command runs.
+Unix integration does not rewrite the whole shell configuration, but it edits the relevant startup files; turning integration off removes the managed block. An existing user-installed command with the same name is preserved; whichever command the shell resolves is still what runs.
 
-The shim prefers supported system Node.js, then falls back to the app-managed runtime. pnpm similarly prefers the user command before the managed version.
+## Node and managed dependencies
+
+- The bundled Electron runtime is the only bundled Node: dsh, npm, pnpm, and terminal shims enter Node mode with `ELECTRON_RUN_AS_NODE=1` when needed.
+- Auto mode prefers compatible user Node / npm / pnpm; you can switch the toolchain mode in **Configuration → Environment** (bundled runtime only for DSH, always use bundled runtime) and inspect each tool's source.
+- Legacy standalone Node directories (`runtime/`, `dependencies/node/`) are cleaned up at startup; standalone Node is no longer downloaded.
 
 ## Command not found
 
-1. Confirm CLI integration is enabled in desktop **Configuration → Application** and check registration status.
+1. In desktop **Configuration → Environment**, confirm CLI integration is on and check its registration status.
 2. Open a new terminal process and confirm the shim directory is in `PATH`.
-3. Check whether another installed `dsh` is selected; follow the interface prompts to repair integration.
-4. If it still fails, preserve the error and see [Troubleshooting](../help/troubleshooting).
+3. Check whether another installed `dsh` resolves first; follow the UI prompts to repair integration.
+4. If it still fails, keep the error and see [Troubleshooting](../help/troubleshooting).
 
 <Note>
-  Debug builds do not register or remove user PATH entries or overwrite the release `dsh` shim. They may prepare a pnpm shim for internal operations, so a development launch does not imply release CLI integration is enabled.
+  Debug builds do not register or remove user PATH entries and do not override the release `dsh` shim; they may prepare a pnpm shim for internal operations. Starting a dev build therefore does not mean release CLI integration is enabled.
 </Note>

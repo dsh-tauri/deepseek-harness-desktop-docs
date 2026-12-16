@@ -19,7 +19,7 @@ description: 在正确的工作区启动 Harness 会话，并隔离代码更改�
 
 ## 用 Worktree 分离并发更改
 
-内置 [Worktree 集成](../built-in-plugins/dsh-tauri-worktree)可为任务创建独立 Git 工作树和分支，不在主检出目录直接写入更改。
+桌面端默认档案已启用官方 Worktree 工具 bundle（`@deepseek-ai/dsh-experimental-tool-worktree`），为任务创建独立 Git 工作树和分支，不在主检出目录直接写入更改。
 
 1. 明确请求在工作树中完成任务。
 2. 在隔离会话中检查 diff、验证结果和未提交状态。

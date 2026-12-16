@@ -1,85 +1,85 @@
 ---
 title: Desktop client comparison
-description: Compare this project, two community clients, and DeepSeek's official desktop by positioning, platforms, runtime, plugins, and recovery.
+description: Compare this project, two community clients, and the official DeepSeek desktop on positioning, platforms, runtime, plugins, and recovery.
 ---
 
-Start with installers, runtime management, and recovery; then compare plugins and remote access.
+Choose by installer, runtime management, and recovery approach first, then compare plugins and remote entries.
 
 <Note>
-  As of 2026-11-04, using public READMEs, manifests, release notes, actual Release Assets, and the official download page.
-  “Not confirmed” means no clear statement was found, not that a feature is absent; do not combine claims across release channels.
+  As of 2026-12-16, based on public READMEs, version manifests, release notes, actual release assets, and the official download page.
+  "Not confirmed" means the material does not state it explicitly, not that the capability does not exist; capabilities from different release channels must not be mixed.
 </Note>
 
-## Project positioning
+## Positioning
 
-| Project | Desktop stack | Main tradeoff |
+| Project | Desktop technology | Main trade-offs |
 | --- | --- | --- |
-| This project | Tauri 2 commands and Rust services, with windows rendered by a bundled Electron / Chromium runtime; separate Harness service | First-party desktop additions and multiple cores; community plugins are optional |
-| anywhere-labs/dsh-desktop | Electron; the desktop is a DSH/Cordis plugin | Plugin composition, Profile setup, and Agents Anywhere phone control |
-| dataelement/dsh-desktop | Electron | Local-first, portable Agent presets, PPT, and a paired phone bridge |
-| DeepSeek official desktop | Electron; bundled full Harness Web UI and Host | Official public preview; desktop and core update together, with plugins enabled as needed |
+| This project | Tauri 2 commands and Rust service layer; windows rendered by bundled Electron / Chromium; separate Harness service | First-party desktop enhancements, multi-core management (including ASAR / directory formats), SSH remote; community plugins on demand, no bundled phone access |
+| anywhere-labs/dsh-desktop | Electron; the desktop itself is a DSH/Cordis plugin | Plugin-based composition, profile wizard, Agents Anywhere phone control |
+| dataelement/dsh-desktop | Electron | Local-first, portable agent presets, Office templates, phone pairing bridge |
+| DeepSeek official desktop | Electron; bundles the full Harness web UI and host | Official public preview; desktop and core update together, plugins enabled as needed |
 
-Framework names are not performance rankings. Size, memory, and responsiveness also depend on runtimes and plugins; this page has no common benchmark.
+Framework names are not performance rankings; install size, memory, and responsiveness also depend on runtime and plugins, and this page has no unified benchmarks.
 
 ## Release channels and platforms
 
-Only publicly downloadable installer assets count below; a README build target is not released support.
+The table lists only publicly downloadable install assets; build targets in a README are not treated as released support.
 
-| Project | Formal channel | Preview / experimental channel | Installer assets on those channels |
+| Project | Stable channel | Preview / experimental | Install assets |
 | --- | --- | --- | --- |
-| This project | [v0.30.3](https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.30.3) | Daily [Nightly](https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/nightly) and `v*` alphas | Formal: Win x64 EXE/MSI; macOS arm64/x64 DMG; Linux amd64/aarch64 AppImage and amd64/arm64 DEB; Android APK; unsigned iOS IPA |
-| anywhere-labs | [v2.0.18](https://github.com/anywhere-labs/dsh-desktop/releases/tag/v2.0.18) | [Beta](https://github.com/anywhere-labs/dsh-desktop/releases/tag/v2.0.21-beta.1); [Next](https://github.com/anywhere-labs/dsh-desktop/releases/tag/v2.0.21-next) | All three: Win x64 Setup (Next/Beta also ship a Portable ZIP); macOS Universal DMG; Linux x64/arm64 AppImage, DEB, tar.gz |
-| dataelement | [v0.13.2](https://github.com/dataelement/dsh-desktop/releases/tag/v0.13.2) | Pre-release tags | Both: Win x64 Setup; macOS arm64/x64 DMG/ZIP; README explicitly says Linux is not currently supported |
-| DeepSeek official | No separate formal channel listed | [Public preview download](https://www.deepseek.com/download/) | Win x64 EXE; macOS arm64 DMG (Apple silicon, macOS 13+) |
+| This project | [v0.38.1](https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.38.1) | Daily [Nightly](https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/nightly) and `v*` alpha | Stable: Win x64 / ARM64 EXE and MSI; macOS arm64 / x64 DMG; Linux amd64 / arm64 AppImage and DEB, plus an x64 `glibc 2.28` compatibility DEB; v0.38.1 has 4 Bundle assets |
+| anywhere-labs | [v2.0.18](https://github.com/anywhere-labs/dsh-desktop/releases/tag/v2.0.18) | [Next v2.0.28-next](https://github.com/anywhere-labs/dsh-desktop/releases/tag/v2.0.28-next) (Latest); [Beta v2.0.25-beta.3](https://github.com/anywhere-labs/dsh-desktop/releases/tag/v2.0.25-beta.3) | Next / Beta: Win x64 / arm64 Setup and Portable ZIP; macOS x64 / arm64 DMG; Linux x64 / arm64 AppImage, DEB, tar.gz |
+| dataelement | [v0.15.1](https://github.com/dataelement/dsh-desktop/releases/tag/v0.15.1) | Pre-release tags | Official site and Releases: Win x64 Setup; macOS arm64 / x64 DMG and ZIP; README provides no Linux build |
+| DeepSeek official | No separate stable channel listed | [Public preview download](https://www.deepseek.com/download/) | Windows / macOS public preview; see the download page for exact platforms and architectures |
 
-- This project's offline Bundle is appended by a separate workflow after a stable release; v0.30.3 and v0.30.2 currently have no Bundle among their 13 assets, while v0.30.0 has four.
-- anywhere ships Linux on every channel, with three formats for each of x64 and arm64, and runs a pinned upstream version.
-- GitHub `latest` / `prerelease=false` does not mean a formal channel: anywhere's `latest` points to experimental Next; dataelement's beta tag also has this flag.
-- The official download page explicitly excludes Intel Macs and provides no Linux desktop package; a macOS x64 build target in source does not establish public release support.
+- This project's offline Bundles are appended by a separate workflow after the stable release; v0.38.1 provides 4 Bundles: Windows x64 EXE, Linux x64 DEB, macOS x64 / arm64 DMG.
+- anywhere publishes Linux on every channel with three formats each for x64 and arm64; actual release assets also include Windows arm64 and macOS x64 / arm64 DMG, which does not fully match the README's "macOS Universal" wording.
+- GitHub `latest` / `prerelease=false` is not the same as a stable channel: anywhere's `latest` points to the experimental Next, and dataelement's beta tag is also false.
+- This project's v0.38.1 release contains no Android APK, iOS IPA, or TestFlight assets; DSH Mobile has moved out of the desktop repository to a separate repository.
 
 ## Management, plugins, and recovery
 
-This project uses the v0.30.3 manifest. The official column uses public preview pages and current desktop source; source version numbers are not treated as installer versions.
+This project follows its current v0.38.1 source and manifest; official columns rely only on public download pages and public material, not on source version numbers as released versions.
 
-| Comparison | This project | anywhere-labs | dataelement | DeepSeek official |
+| Aspect | This project | anywhere-labs | dataelement | DeepSeek official |
 | --- | --- | --- | --- | --- |
-| Profiles / runtime | Built-in `desktop` Profile; multiple cores, local `dsh` reuse, CLI registration | Profile wizard/switching; pinned Harness | Preserves Profile data; pinned Harness | Dedicated `desktop` Profile; core follows desktop updates, optional CLI registration |
-| Plugin strategy | 13 first-party built-ins; `dshmarket` and others are optional presets | Desktop as a plugin; bundled community market | Harness plugins; third-party plugins installed as needed | Shared Harness plugin manager; Creator mode builds plugins |
-| Distinctive management | Plugins, Skills and sources, MCP: `dsh-tauri-extension` | Profile settings and plugin CLI | `.dshpreset` import/export, model providers, PPT | Plugin management, execution traces, and developer tools |
-| Worktree / scheduling | Session Git Worktrees; scheduled runs and history | Not confirmed | Not confirmed | Worktrees not confirmed; scheduling requires enabling a plugin, off by default |
-| Plugin failure recovery | Identifies implicated plugins and guides removal; release-age rejections offer an authorization retry | Recovery assistant | Diagnostics; non-destructive Safe Mode | Native recovery dialog; disable third-party plugins, back up Profile patch, and restart |
+| Profile / runtime | Built-in `desktop` profile with official worktree and plugin market bundles enabled; multi-core switching, ASAR / directory formats, local `dsh` reuse, CLI registration | Profile wizard/switching; fixed Harness; repo `package.json` declares `@deepseek-ai/dsh` 0.2.1-rc.3 | Keeps profile data; fixed Harness; repo `package.json` declares `@deepseek-ai/dsh` 0.2.3-alpha.4 | Dedicated `desktop` profile; core updates with the desktop, optional CLI registration |
+| Plugin strategy | 8 first-party built-in plugins; 14 optional presets; official plugin market enabled by default with `DSH Market` as an optional preset | Desktop is a plugin; built-in community market | Harness plugins; third-party plugins on demand | Shared Harness plugin manager; Creator mode |
+| Notable entries | Plugin management, Skills, model configuration, session archive, native notifications, SSH remote | Profile settings and plugin CLI | `.dshpreset` import/export, model providers, Office templates | Plugin management, run traces, developer tools |
+| Worktree / scheduled tasks | Official worktree tool bundle enabled by default (checkout requires explicit approval); no built-in scheduler plugin | Not confirmed | Not confirmed | Worktree not confirmed; scheduled tasks require enabling a plugin, off by default |
+| Plugin failure recovery | Startup failure identifies offending plugins and offers upgrade, remove, restart; release-age policy blocks can be authorized and retried | Recovery assistant | Diagnostics; non-destructive Safe Mode | Native recovery dialog; disable third-party plugins, back up profile patch, restart |
 
-- This project recommends core `0.2.1-rc.5`, minimum `0.2.1-rc.1`; anywhere pins `0.2.1-rc.3` on its channels.
-- dataelement currently pins `@deepseek-ai/dsh@0.2.2-alpha.2`, which does not match its README wording. Use the version manifest.
-- Built-in IDs here include `dsh-tauri-scheduler`, `dsh-tauri-archive`, `dsh-tauri-model`, and `dsh-tauri-notification`. The local Codex/Claude kernel entry moved to the deprecated list and is now provided by the `dsh-third-kernel` preset.
-- Official Desktop and CLI share product data such as sessions and settings, but keep plugin activation and executable dependencies separate; this is not multiple-core switching.
+- This project's minimum core is `0.3.0-alpha.1` and only the 0.3 series is supported; no fixed recommended core is declared. anywhere declares `0.2.1-rc.3` and dataelement declares `0.2.3-alpha.4` in its repository; the fixed version shipped in each release channel follows its own release notes.
+- This project's 8 built-in IDs follow `plugins.built-in` (`dsh-taiwind`, `dsh-tauri`, `dsh-tauri-ui`, `dsh-tauri-extension`, `dsh-tauri-archive`, `dsh-tauri-model`, `dsh-tauri-remote`, `dsh-tauri-notification`); `dsh-tauri-kernel`, `dsh-tauri-scheduler`, `dsh-tauri-worktree`, `dsh-tauri-mobile-ui`, and others are deprecated.
+- The official desktop and CLI share product data such as sessions and settings, but isolate plugin enablement and executable dependencies; that is not multi-core switching.
 
-## Different remote-access mechanisms
+## Remote entries compared
 
 | Mechanism | This project | anywhere-labs | dataelement | DeepSeek official |
 | --- | --- | --- | --- | --- |
-| SSH remote host | Built-in `dsh-tauri-remote`; connects to remote `dsh web` through a loopback tunnel | Not confirmed | Not confirmed | Not confirmed |
-| Phone continuation | Built-in LAN / Cloudflare tunnel and pairing; browser or DSH Mobile (Android APK / iOS TestFlight) continuation | Agents Anywhere (since 2.0.9) | Separate paired bridge: LAN / temporary internet tunnel | Not confirmed |
+| SSH remote hosts | Built-in `dsh-tauri-remote`; connects to remote `dsh web` through a loopback tunnel; remote cores can be downloaded in the Core panel | Not confirmed | Not confirmed | Not confirmed |
+| Phone continuation | Not built in; offered by the recommended `ds-harness-remote` preset (P2P / relay) or third-party solutions, with its device view integrated into the top remote menu | Agents Anywhere (since 2.0.9) | Separate pairing bridge: LAN / temporary public tunnel | Not confirmed |
 
-- SSH runs Harness on a remote host; phone bridges continue desktop sessions. They are not the same kind of “remote support.”
-- anywhere's browser-opening option does not change the bind address; separately enabling LAN exposes an unauthenticated endpoint. Use only fully trusted networks.
-- dataelement keeps Harness on a random loopback port; internet pairing needs a password, and disconnecting the phone invalidates its mobile session.
+- SSH runs Harness on the remote host; phone continuation connects to the desktop session—not the same kind of "remote support".
+- This project's LAN sharing, Cloudflare tunnel, and mobile installers were removed in 1c83983; the corresponding capabilities now come from a community preset or a separate project.
+- anywhere's browser opening does not change the listen scope; enabling LAN separately exposes an unauthenticated endpoint, suitable only for fully trusted networks.
+- dataelement's Harness still listens on a random loopback port; its public bridge requires a pairing password, and disconnecting the phone invalidates mobile sessions.
 
 ## How to choose
 
-- For multiple cores, first-party panels, Worktrees, scheduling, or SSH hosts, start with this project and check the stable/Nightly distinction.
-- For a plugin-composed desktop and Agents Anywhere, consider anywhere; for portable presets, PPT, and paired phone access, consider dataelement.
-- To use the official Harness desktop preview directly, check the official download page, confirm your OS and architecture, then enable plugins as needed.
+- Need multi-core management, first-party panels, ASAR / directory format switching, Skill management, or SSH hosts: start with this project and note the difference between stable and Nightly.
+- Want a plugin-based desktop with Agents Anywhere: look at anywhere; value portable presets and a phone pairing bridge more: look at dataelement.
+- Want the official Harness desktop preview directly: see the official download page, check OS and architecture first, then enable plugins as needed.
 
 <Warning>
-  Harness and plugins can execute local code. Profiles, Worktrees, Safe Mode, and plugin protection are not OS sandboxes.
-  Review installers, plugins, and network exposure; use OS-level isolation for untrusted work.
+  Harness and plugins can execute local code. Profiles, Worktrees, Safe Mode, and plugin recovery are not OS sandboxes.
+  Review install sources, plugins, and network exposure; use system-level isolation for untrusted tasks.
 </Warning>
 
 ## Sources
 
-- This project: [README](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/README.md), [runtime manifest](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/apps/desktop/src-tauri/resources/manifest.jsonc), [first-party plugins](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages).
-- anywhere: [README](https://github.com/anywhere-labs/dsh-desktop/blob/master/README.md), [desktop plugin manifest](https://github.com/anywhere-labs/dsh-desktop/blob/master/dsh-plugin-desktop/package.json).
-- dataelement: [README](https://github.com/dataelement/dsh-desktop/blob/main/README.md), [dependency manifest](https://github.com/dataelement/dsh-desktop/blob/main/package.json). Channel assets and notes are linked above.
-- DeepSeek official: [download page](https://www.deepseek.com/download/), [Harness product page](https://www.deepseek.com/harness/), [desktop README](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md), [desktop manifest](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/package.json). The download page establishes platform availability; desktop source establishes technology and recovery boundaries.
-- For plans, see the live [GitHub Project](https://github.com/orgs/dsh-tauri/projects/3/views/2). This page copies no Status, Priority, or Quarter fields and does not label shipped SSH/scheduling as planned.
+- This project: [README](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/README.md), [resource manifest](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/apps/desktop/src-tauri/resources/manifest.jsonc), [first-party plugins](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages), [v0.38.1 release assets](https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.38.1).
+- anywhere: [README](https://github.com/anywhere-labs/dsh-desktop/blob/master/README.md), [desktop plugin manifest](https://github.com/anywhere-labs/dsh-desktop/blob/master/dsh-plugin-desktop/package.json), [Next release assets](https://github.com/anywhere-labs/dsh-desktop/releases/tag/v2.0.28-next).
+- dataelement: [README](https://github.com/dataelement/dsh-desktop/blob/main/README.md), [dependency manifest](https://github.com/dataelement/dsh-desktop/blob/main/package.json), [v0.15.1 release assets](https://github.com/dataelement/dsh-desktop/releases/tag/v0.15.1).
+- DeepSeek official: [download page](https://www.deepseek.com/download/), [Harness product page](https://www.deepseek.com/harness/); platforms follow the download page.
+- For plans, check only the live [GitHub Project](https://github.com/orgs/dsh-tauri/projects/3/views/2); this page does not copy Status, Priority, or Quarter, nor list shipped or retired capabilities as plans.

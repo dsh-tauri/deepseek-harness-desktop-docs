@@ -1,13 +1,13 @@
 ---
 title: Profile 与内核
-description: 使用 Profile 隔离 Harness 配置，并选择活动内核。
+description: 使用 Profile 隔离 Harness 配置，选择活动内核并切换 ASAR 或目录格式。
 ---
 
 [Profile](https://deepseek-harness.github.io/deepseek-harness/reference/#profile-%E4%B8%8E%E7%BB%84%E5%90%88%E5%8C%85)（档案）决定配置、插件和补丁环境；内核决定本地服务运行哪个 Harness 版本。
 
 ## 选择档案
 
-首次安装创建并使用内置 `desktop` 档案（不可删除），`web` 是 Harness 自身的默认档案。其他档案位于 `$DSH_HOME/profiles/<id>`；会话数据位于档案外，切换档案不会隔离全部历史会话。
+首次安装创建并使用内置 `desktop` 档案（不可删除），并默认启用官方工作树与官方插件市场 bundle；`web` 是 Harness 自身的默认档案。其他档案位于 `$DSH_HOME/profiles/<id>`；会话数据位于档案外，切换档案不会隔离全部历史会话。
 
 1. 在桌面**配置 → 档案**创建或克隆档案。
 2. 暂停活动任务，记录工作区和未提交修改。
@@ -17,11 +17,11 @@ description: 使用 Profile 隔离 Harness 配置，并选择活动内核。
   <img src="/images/profiles-cores-profile.png" alt="Profile 档案设置" />
 </Frame>
 
-删除、重置或覆盖还原前先备份。档案备份只覆盖当前档案范围，不包含工作区或档案外的完整会话数据；凭据默认不包含，勾选后需按敏感文件保管。
+删除、重置或覆盖还原前先备份。档案备份只覆盖当前档案范围，不包含工作区或档案外的完整会话数据；凭据默认不包含，勾选后需按敏感文件保管。可以在档案面板中还原、还原为新档案，或导出包含会话与共享存储的恢复归档。
 
 ## 档案数据迁移
 
-当官方核心存在跨版本号升级时，桌面端会推荐你使用新的档案，而新的档案将会丢失插件与相关的配置，我们可以在档案中选择”档案数据迁移“，从而安全的迁移插件与档案数据。
+当官方核心存在跨版本号升级时，桌面端会推荐你使用新的档案，而新的档案将会丢失插件与相关的配置；可以在档案中选择「档案数据迁移」，从而安全地迁移插件与档案数据。
 
 <Frame>
   <img src="/images/profiles-migration.png" alt="Profile 档案设置" />
@@ -29,7 +29,7 @@ description: 使用 Profile 隔离 Harness 配置，并选择活动内核。
 
 ## 选择核心
 
-核心源自于官方 Github [Releases](https://github.com/deepseek-ai/deepseek-harness/releases) 中所发布的所有版本，由 [deepseek-harness-pkg](https://github.com/dsh-tauri/deepseek-harness-pkg) 自动打包发布，不同的核心将对插件的适配性造成影响。
+核心源自官方 GitHub [Releases](https://github.com/deepseek-ai/deepseek-harness/releases) 所发布的版本，由 [deepseek-harness-pkg](https://github.com/dsh-tauri/deepseek-harness-pkg) 自动打包发布，不同核心对插件的适配性有影响。
 
 <Frame>
   <img src="/images/profiles-cores-core.png" alt="Harness 核心版本与下载操作" />
@@ -38,10 +38,16 @@ description: 使用 Profile 隔离 Harness 配置，并选择活动内核。
 | 来源 | 用途 |
 | --- | --- |
 | 自动 | 未显式选择时优先使用兼容的本地 CLI 核心，否则使用预打包核心 |
-| Local | 使用桌面端检测到且不低于最低版本的本地 Harness |
+| Local | 使用桌面端检测到且符合 0.3 系列基线的本地 Harness；可直接更新本地核心 |
 | App | 使用桌面端下载的预打包发行版，或离线包随包的预打包内核 |
 
-当前推荐核心为 `0.2.1-rc.5`，最低接受版本为 `0.2.1-rc.1`。本地核心低于最低版本时会被跳过并回退到预打包核心，升级本地核心后自动恢复本地优先。版本列表仍由桌面端和插件兼容规则筛选，不保证任意上游版本都能使用。
+当前支持的基线为 **0.3.0-alpha.1**，仅支持 0.3 系列；不再声明固定的推荐内核。本地核心不兼容时会被跳过并回退到预打包核心，升级本地核心后自动恢复本地优先。版本列表仍由桌面端和插件兼容规则筛选，不保证任意上游版本都能使用。
+
+在**核心**面板的**高级选项**中还可以：
+
+- 切换核心格式：**ASAR 归档**（默认，按需从发行包下载）或本地 npm 目录；随包内核为只读构建，不允许切换格式。
+- 迁移托管依赖根到其他磁盘位置，并查看迁移进度与校验结果；离线 Bundle 固定的资源依赖不可迁移。
+- 在远端机器区域查看已连接机器的当前核心与档案，并下载安装指定兼容版本（切换为只读展示）。
 
 ## 切换或升级前
 

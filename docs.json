@@ -41,11 +41,11 @@
     },
     {
       "source": "/zh-CN/built-in-plugins/dsh-tauri-panel-scheduler",
-      "destination": "/zh-CN/built-in-plugins/dsh-tauri-scheduler"
+      "destination": "/zh-CN/built-in-plugins/overview"
     },
     {
       "source": "/en/built-in-plugins/dsh-tauri-panel-scheduler",
-      "destination": "/en/built-in-plugins/dsh-tauri-scheduler"
+      "destination": "/en/built-in-plugins/overview"
     },
     {
       "source": "/zh-CN/built-in-plugins/dsh-tauri-session",
@@ -78,6 +78,62 @@
     {
       "source": "/en/built-in-plugins/dsh-tauri-running-changes",
       "destination": "/en/built-in-plugins/overview"
+    },
+    {
+      "source": "/zh-CN/built-in-plugins/dsh-tauri-mobile-ui",
+      "destination": "/zh-CN/guides/remote-access"
+    },
+    {
+      "source": "/en/built-in-plugins/dsh-tauri-mobile-ui",
+      "destination": "/en/guides/remote-access"
+    },
+    {
+      "source": "/zh-CN/built-in-plugins/dsh-tauri-kernel",
+      "destination": "/zh-CN/guides/plugins"
+    },
+    {
+      "source": "/en/built-in-plugins/dsh-tauri-kernel",
+      "destination": "/en/guides/plugins"
+    },
+    {
+      "source": "/zh-CN/built-in-plugins/dsh-tauri-worktree",
+      "destination": "/zh-CN/built-in-plugins/overview"
+    },
+    {
+      "source": "/en/built-in-plugins/dsh-tauri-worktree",
+      "destination": "/en/built-in-plugins/overview"
+    },
+    {
+      "source": "/zh-CN/built-in-plugins/dsh-tauri-scheduler",
+      "destination": "/zh-CN/built-in-plugins/overview"
+    },
+    {
+      "source": "/en/built-in-plugins/dsh-tauri-scheduler",
+      "destination": "/en/built-in-plugins/overview"
+    },
+    {
+      "source": "/zh-CN/built-in-plugins/dsh-tauri-pet",
+      "destination": "/zh-CN/guides/plugins"
+    },
+    {
+      "source": "/en/built-in-plugins/dsh-tauri-pet",
+      "destination": "/en/guides/plugins"
+    },
+    {
+      "source": "/zh-CN/built-in-plugins/dsh-tauri-rightclick",
+      "destination": "/zh-CN/built-in-plugins/overview"
+    },
+    {
+      "source": "/en/built-in-plugins/dsh-tauri-rightclick",
+      "destination": "/en/built-in-plugins/overview"
+    },
+    {
+      "source": "/zh-CN/guides/mobile-remote-access",
+      "destination": "/zh-CN/guides/remote-access"
+    },
+    {
+      "source": "/en/guides/mobile-remote-access",
+      "destination": "/en/guides/remote-access"
     }
   ],
   "navigation": {
@@ -120,7 +176,7 @@
               "zh-CN/guides/appearance",
               "zh-CN/guides/profiles-and-cores",
               "zh-CN/guides/data-management",
-              "zh-CN/guides/mobile-remote-access",
+              "zh-CN/guides/remote-access",
               "zh-CN/guides/plugins",
               "zh-CN/guides/cli-integration",
               "zh-CN/guides/updates",
@@ -132,16 +188,11 @@
             "icon": "puzzle-piece",
             "pages": [
               "zh-CN/built-in-plugins/overview",
+              "zh-CN/built-in-plugins/dsh-taiwind",
               "zh-CN/built-in-plugins/dsh-tauri",
               "zh-CN/built-in-plugins/dsh-tauri-ui",
-              "zh-CN/built-in-plugins/dsh-tauri-mobile-ui",
-              "zh-CN/built-in-plugins/dsh-tauri-kernel",
-              "zh-CN/built-in-plugins/dsh-tauri-worktree",
               "zh-CN/built-in-plugins/dsh-tauri-extension",
-              "zh-CN/built-in-plugins/dsh-tauri-scheduler",
               "zh-CN/built-in-plugins/dsh-tauri-archive",
-              "zh-CN/built-in-plugins/dsh-tauri-pet",
-              "zh-CN/built-in-plugins/dsh-tauri-rightclick",
               "zh-CN/built-in-plugins/dsh-tauri-model",
               "zh-CN/built-in-plugins/dsh-tauri-remote",
               "zh-CN/built-in-plugins/dsh-tauri-notification"
@@ -213,7 +264,7 @@
               "en/guides/appearance",
               "en/guides/profiles-and-cores",
               "en/guides/data-management",
-              "en/guides/mobile-remote-access",
+              "en/guides/remote-access",
               "en/guides/plugins",
               "en/guides/cli-integration",
               "en/guides/updates",
@@ -225,16 +276,11 @@
             "icon": "puzzle-piece",
             "pages": [
               "en/built-in-plugins/overview",
+              "en/built-in-plugins/dsh-taiwind",
               "en/built-in-plugins/dsh-tauri",
               "en/built-in-plugins/dsh-tauri-ui",
-              "en/built-in-plugins/dsh-tauri-mobile-ui",
-              "en/built-in-plugins/dsh-tauri-kernel",
-              "en/built-in-plugins/dsh-tauri-worktree",
               "en/built-in-plugins/dsh-tauri-extension",
-              "en/built-in-plugins/dsh-tauri-scheduler",
               "en/built-in-plugins/dsh-tauri-archive",
-              "en/built-in-plugins/dsh-tauri-pet",
-              "en/built-in-plugins/dsh-tauri-rightclick",
               "en/built-in-plugins/dsh-tauri-model",
               "en/built-in-plugins/dsh-tauri-remote",
               "en/built-in-plugins/dsh-tauri-notification"

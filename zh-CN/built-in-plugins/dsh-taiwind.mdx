@@ -1,0 +1,18 @@
+---
+title: DSH Tailwind
+description: 了解插件界面共享的 Tailwind CSS 样式层。
+---
+
+`dsh-taiwind` 是随桌面分发的共享 Tailwind CSS 样式层。已安装插件的客户端包通过它编译成一份统一样式表，而不是各自打包一份基础样式。
+
+## 作用与边界
+
+- 为插件客户端提供共享的 Tailwind CSS 基础与工具类，DSH Tauri UI、DSH Tauri Extension 等插件界面依赖它。
+- 没有独立设置页、命令、面板或宿主路由。
+- 由桌面端作为内置插件自动安装并修复；版本随交付的依赖解析，不提供手动更新入口。
+
+<Warning>
+  样式层不是安全边界；插件界面仍运行在 Harness 客户端权限之内。
+</Warning>
+
+[源码](https://github.com/hairyf/dsh-taiwind) · [内置插件概览](./overview)

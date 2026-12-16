@@ -1,52 +1,57 @@
 ---
 title: Troubleshooting
-description: Diagnose downloads, startup, plugins, display, models, and CLI problems by symptom.
+description: Handle download, startup, plugin, display, model, and CLI issues by symptom.
 ---
 
-Preserve errors and logs first, then change one thing at a time. Do not start by deleting data.
+Keep the error and logs first, and change one condition at a time. Do not delete data as a first step.
 
 ## First checks
 
-1. Copy logs from **Help → Run logs**, or open `logs/dsh-web.log` in application data.
-2. Record the desktop version, OS and architecture, active profile, and core version and source.
-3. Confirm first-run downloads completed and check the actual service address shown in the interface.
-4. Save active tasks and repository changes before restarting the app and waiting for the health check.
+1. Copy logs from **Help → Runtime logs**, or open `logs/dsh-web.log` in application data.
+2. Note the desktop version, OS and architecture, active profile, core version, and source.
+3. Confirm the first-run downloads finished and check the actual service address shown in the UI.
+4. Save active tasks and repository changes, then restart the app and wait for the health check.
 
-## Find your symptom
+## By symptom
 
-| Symptom | Try first |
+| Symptom | First try |
 | --- | --- |
-| Download fails | Check access to Node.js, npm registry, and GitHub Releases; retry transient failures. Configure corporate proxies or TLS interception according to your organization's requirements |
-| Harness does not open | Read the service log; a busy default port can fall back to another available port. Check whether security software blocks loopback connections |
-| A plugin prevents startup | Record the named plugin and raw error; use the recovery page's individual plugin snapshot restore or removal action |
+| Download fails | Check network access to the npm registry, GitHub Releases, and mirrors; when a desktop proxy is configured, test it in **Configuration → Environment**; retry transient failures. Corporate proxies or TLS interception need organization-specific setup |
+| Harness will not open | Read service logs; another free port is used when the default is busy; check whether security software blocks loopback connections |
+| A plugin blocks startup | Follow the recovery page to upgrade to a compatible version, remove the offending plugin, or restart Harness; if it recurs, check logs or uninstall manually in **Configuration → Plugins** |
 | Model request fails | Check credentials, balance, endpoint, and model name; see [Configure a model](../getting-started/configure-model) |
-| `dsh` is not found | Confirm CLI integration is enabled, then check PATH and command resolution in a new terminal; see [CLI integration](../guides/cli-integration) |
-| Windows blocks the app | Verify the installer came from the official Release, then allow it to run; WebView2 is not required |
-| macOS blocks startup | Verify the download source, then allow the app in **System Settings → Privacy & Security** |
+| `dsh` not found | Confirm CLI integration is on, then check PATH and resolution in a fresh terminal; inspect toolchain sources in **Configuration → Environment**; see [CLI integration](../guides/cli-integration) |
+| Windows blocks the app | Verify the installer comes from official Releases, then allow it; WebView2 is not required |
+| macOS blocks startup | Verify the download source, then allow the app under **System Settings → Privacy & Security** |
 
-## Plugin recovery and safe mode
+## Plugin recovery
 
-- **Restore from snapshot** is offered when an individual plugin snapshot exists; do not assume rollback is available without one.
-- **Remove this plugin and continue checking** targets the listed plugin, not your workspaces or entire session history.
-- If startup still fails, **Safe Mode** switches to the `safe` profile with only core components and built-ins.
+When Harness fails to start and the desktop identifies offending plugins, the recovery page lists them with reasons and offers:
+
+- **Upgrade plugin**: finds a newer version compatible with the current core and restarts Harness after installing; it says so when no compatible version exists.
+- **Remove this plugin and keep detecting**: handles the listed plugins one by one (or several at once in batch cases) without deleting workspaces, sessions, model configuration, or other plugins.
+- **Restart Harness**: retries startup without changing plugins.
+- **Dismiss**: closes the recovery page to handle plugins later in **Configuration → Plugins**.
+
+Detected reasons include duplicate service entries, duplicate service components, missing compatible packages, non-DSH plugins, UI slot conflicts, incompatibility, code load failures, and runtime errors; unclassified cases show as unknown startup failures. If the problem recurs after several attempts, open the Harness logs or uninstall the plugin manually in the plugin panel.
 
 <Warning>
-  Safe mode is for startup troubleshooting, not security isolation. It removes non-built-in plugins from the `safe` profile and renames unparseable patches to `.broken-<timestamp>`. Switch back to the original profile after recovery. Back up before resetting, deleting, or restoring over a profile.
+  Plugin recovery is for startup troubleshooting, not a security sandbox. Confirm the plugin and logs before reinstalling; back up custom plugin configuration before removing.
 </Warning>
 
-## Window display issues on Linux
+## Linux display issues
 
-Prefer `.deb` and confirm the desktop session's compositor is available. If the window renders black or the pet overlay is positioned incorrectly, enable the XWayland option in pet settings and restart the app to use the X11 backend. If it persists, keep the logs and include your desktop environment and GPU driver details.
+Prefer `.deb` and make sure the desktop session compositor works. If problems persist, keep the logs and include your desktop environment and graphics driver details.
 
 ## Separate development and release environments
 
-Debug uses `~/.dsh.dev`, ignoring inherited `DSH_HOME`, and a `dev/` runtime directory in application data. Its service log is `dev/logs/dsh-web.dev.log` and its preferred port is `3081`; release builds prefer `3080`. Both can fall back to another port. Use the logs and directories from the environment you are diagnosing.
+Debug uses `~/.dsh.dev` (ignoring inherited `DSH_HOME`) and the `dev/` directory under application data. Its service log is `dev/logs/dsh-web.dev.log` and its preferred port is `3081`; release prefers `3080`. Both can fall back to other ports; do not mix logs and directories when troubleshooting.
 
-{/* <!-- [Troubleshooting log and error detail](/images/troubleshooting.webp) --> */}
+{/* <!-- [Troubleshooting logs and error details](/images/troubleshooting.webp) --> */}
 
-## Ask for help
+## Get help
 
-- [Search existing issues](https://github.com/dsh-tauri/deepseek-harness-desktop/issues) for the same problem first.
-- If it remains unresolved, [open a new issue](https://github.com/dsh-tauri/deepseek-harness-desktop/issues/new/choose).
+- [Search existing Issues](https://github.com/dsh-tauri/deepseek-harness-desktop/issues) first.
+- If unresolved, [open a new Issue](https://github.com/dsh-tauri/deepseek-harness-desktop/issues/new/choose).
 
-Include reproducible steps, version information, and the smallest relevant log section. Remove keys, tokens, private paths, prompts, repository content, and personal data first.
+Include reproduction steps, version information, and minimal relevant logs; remove keys, tokens, private paths, prompts, repository content, and personal data first.

@@ -1,55 +1,58 @@
 ---
 title: Plugins
-description: Install, update, recover, and understand plugins in DeepSeek Harness Desktop.
+description: Install, update, recover, and understand plugins and presets in DeepSeek Harness Desktop.
 ---
 
-Plugins add tools, panels, and system integrations.
+Plugins add tools, panels, and system integrations. The desktop ships 8 built-in plugins; community plugins join the active profile through the first-run preset wizard, the official plugin market, or manual installation.
 
 ## Plugin types
 
 | Type | Source and control |
 | --- | --- |
-| Preset | Twelve optional community plugins offered by the guide; the manifest's `checked` field decides initial selection, and downloads start after approval |
-| Other community plugins | Installed manually or through a marketplace; check sources, compatibility, and execution capabilities first |
+| Built-in | 8 plugins shipped with the installer (`dsh-taiwind`, `dsh-tauri`, `dsh-tauri-ui`, `dsh-tauri-extension`, `dsh-tauri-archive`, `dsh-tauri-model`, `dsh-tauri-remote`, `dsh-tauri-notification`); checked and repaired before startup and can be disabled in the desktop plugin panel |
+| Presets | 14 optional community plugins offered by the wizard; the manifest's `recommended` controls the chip and `checked` controls pre-selection; downloaded after confirmation and can be updated or removed |
+| Other community plugins | Installed through the official plugin market, npm / GitHub, or local paths; check source, compatibility, and execution capability first |
 
 <Tabs>
-  <Tab title="Desktop plugin management">
+  <Tab title="Plugin management (desktop)">
     <Frame>
-      <img src="/images/plugins-desktop.png" alt="Desktop plugin management dialog" />
+      <img src="/images/plugins-desktop.png" alt="Installed plugins and presets in the desktop plugin management dialog" />
     </Frame>
   </Tab>
   <Tab title="Official plugins page">
     <Frame>
-      <img src="/images/plugins.png" alt="Plugin manager with status and recovery actions" />
-    </Frame>
-  </Tab>
-  <Tab title="Plugin marketplace (dsh-market)">
-    <Frame>
-      <img src="/images/plugins-market.png" alt="Plugin marketplace provided by dsh-market" />
+      <img src="/images/plugins.png" alt="Plugin status and switches on the official plugins page" />
     </Frame>
   </Tab>
 </Tabs>
 
-- Desktop shell plugin management is separate from the official plugins page; even if the app crashes, you can still handle plugin errors and uninstall or disable plugins.
-- The plugin marketplace appears only after you install the `dsh-market` preset. If you did not select it during setup, you can open the preset from the desktop plugin management dialog.
+- Desktop shell plugin management is separate from the official plugins page, so you can handle problematic plugins, disable built-ins, or uninstall even when Harness fails to start.
+- The official plugin market bundle is enabled for the default `desktop` profile with the default index `https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json`; turning it off on the plugins page is not undone automatically.
+- The community market `DSH Market` remains an optional preset.
+- The **Skills** tab on the official plugins page is provided by the built-in `dsh-tauri-extension`; see [Plugins and extensions](../built-in-plugins/dsh-tauri-extension).
 
 ## Optional presets
 
-| Display name | Package ID | Initial selection |
+| Display name | Package ID | First-run wizard |
 | --- | --- | --- |
-| DSH NearToken | `dsh-neartoken` | Recommended, selected |
-| DSH Better Sidebar | `dsh-better-sidebar` | Recommended, selected |
-| DSH Rewind | `dsh-rewind-plugin` | Recommended, selected |
-| DSH Office Kit | `dsh-office-kit` | Recommended, not selected |
-| DSH Optimize | `dsh-ops` | Recommended, not selected |
-| DSH Third Kernel | `dsh-third-kernel` | Recommended, not selected |
-| DSH Market | `dshmarket` | Optional, not selected |
-| DSH IM | `@xmanrui/dsh-im` | Optional, not selected |
-| DSH GenUI | `@changfenhuang/dsh-genui` | Optional, not selected |
-| DSH Context | `dsh-context` | Optional, not selected |
-| Billion Context | `billion-context` | Optional, not selected |
+| DSH NearToken | `dsh-neartoken` | Recommended, pre-selected (with migration chip) |
+| DSH Better Sidebar | `dsh-better-sidebar` | Recommended, pre-selected |
+| DSH Rewind | `dsh-rewind-plugin` | Recommended, pre-selected |
+| DSH Niubash | `dsh-niub` | Recommended, pre-selected (Windows only) |
+| DS Bot | `ds-bot` | Recommended, not pre-selected |
+| DSH Harness Remote | `ds-harness-remote` | Recommended, not pre-selected |
+| DSH Office Kit | `dsh-office-kit` | Recommended, not pre-selected |
+| DSH Third Kernel | `dsh-third-kernel` | Optional |
+| DSH Pet Lite | `dsh-pet-lite` | Optional |
+| DSH IM | `@xmanrui/dsh-im` | Optional |
+| DSH Market | `dshmarket` | Optional |
+| DSH GenUI | `@changfenhuang/dsh-genui` | Optional |
+| DSH Context | `dsh-context` | Optional |
+| Billion Context | `billion-context` | Optional |
 
-Presets do not count as built-ins or suit every task. The manifest is overwritten on every install, so the desktop reopens the preset wizard when its contents change; you can also re-enter it through **Open preset** in plugin management. Check maintenance, network dependencies, and data handling before installing. Presets use the dedicated installation flow in the first-run guide or plugin management—not a chat request to the agent.
+Presets do not count as built-in plugins and are not guaranteed to suit every task. The manifest is overwritten on each install; when its content changes, the desktop reopens the preset wizard, and you can also reopen it from **Open presets** in plugin management. Check maintenance, network dependencies, and data handling before installing. Presets install through the wizard or the dedicated plugin-management flow, not by asking the chat agent.
+
+Presets incompatible with the current core are marked "unsupported by the current core" and installed copies outside the compatible range are removed; the exact range comes from each preset's version matrix in the manifest.
 
 ## Local plugins and hot reload
 
@@ -79,11 +82,11 @@ Hot reload is on by default. Before Harness starts, the desktop turns the source
 ## Install, update, and recover
 
 1. Open desktop **Configuration → Plugins** and check the active profile, sources, versions, and errors.
-2. Install trusted plugins, or upgrade and remove optional plugins as needed.
+2. Install trusted plugins, or upgrade and remove optional plugins as needed; presets you no longer need can be unchecked in the preset wizard and uninstalled.
 3. Restart Harness when prompted and confirm plugins load.
 4. If an operation is interrupted, use the recovery entry point shown in the panel; the desktop repairs missing built-ins.
 
-Harness `0.2.1-rc.5` is recommended; `0.2.1-rc.1` is the minimum accepted version. Compatibility rules still restrict available core and plugin versions. pnpm does not resolve versions published less than 24 hours ago by default, and the panel offers an authorization path for upgrades blocked by that release-age policy. Preserve logs after startup failures, then use an explicit recovery action; see [Troubleshooting](../help/troubleshooting).
+The desktop supports the Harness 0.3 series, starting at `0.3.0-alpha.1`; compatibility rules still restrict available core and plugin versions. pnpm does not resolve versions published less than 24 hours ago by default, and the panel offers an authorization path for upgrades blocked by that release-age policy. Preserve logs after startup failures, then use an explicit recovery action; see [Troubleshooting](../help/troubleshooting).
 
 <Warning>
   Installing a plugin installs executable local code. Profiles are not operating system sandboxes. “Built-in,” “recommended,” and “open source” do not mean risk-free.

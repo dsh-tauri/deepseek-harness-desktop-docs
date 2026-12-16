@@ -1,43 +1,43 @@
 ---
 title: DSH Tauri
-description: Understand the message bridge between native desktop navigation and the embedded Harness client.
+description: Learn about the message bridge between the native desktop shell and the embedded Harness client.
 ---
 
-`dsh-tauri` connects the native desktop shell, Harness host, and embedded client. Desktop navigation, browser-based account authorization, and native calls from other plugins depend on this bridge.
+`dsh-tauri` connects the native desktop shell, the Harness host, and the embedded client. Desktop navigation, account authorization in the browser, and other plugins' native calls depend on this bridge.
 
-## Use Harness from desktop menus
+## Using Harness from desktop entries
 
 | Entry | Result |
 | --- | --- |
-| Top-bar sidebar toggle | Expands or collapses the Harness sidebar and reports its state; hides the duplicate client control. |
-| File → New Chat | Uses the Harness session entry point. |
-| File → Open Folder | Selects a directory, creates a workspace, and opens a session there. |
-| Show Keyboard Shortcuts | Opens the official shortcut overlay. When the core provides a shortcut catalog, menu hints follow customized bindings. |
-| `Ctrl` / `Cmd` + `+`, `-`, `0` | Sends zoom actions to the native window even when the iframe has focus. |
-| Account sign-in | Opens the `http` / `https` authorization URL in the system default browser when the account service is available. |
+| Top-bar sidebar toggle | Expands or collapses the Harness sidebar and reports its state; hides the duplicate client toggle. |
+| File → New chat | Invokes Harness's session entry. |
+| File → Open folder | Picks a directory, creates a workspace, and opens a session in it. |
+| Show keyboard shortcuts | Opens the official shortcut sheet; if the core provides a shortcut catalog, menu hints follow custom bindings. |
+| `Ctrl` / `Cmd` + `+`, `-`, `0` | Routes zoom to the native window even when focus is inside the iframe. |
+| Account sign-in | Opens `http` / `https` authorization URLs in the system browser when account features are available. |
 
 ## Interfaces for plugins
 
 | Import | Capabilities |
 | --- | --- |
-| `dsh-tauri` | Host runtime, `defineRoutes`, `defineService`, and process, filesystem, and system-opening utilities. The host half is not an empty implementation. |
-| `dsh-tauri/client` | Layout and session adapters, parent-window messages, Tauri `invoke` / `listen`, and panel registration. |
+| `dsh-tauri` | Host runtime, `defineRoutes`, `defineService`, plus process, file, and system-open helpers. The host side is not a stub. |
+| `dsh-tauri/client` | Layout and session adapters, parent-window messaging, Tauri `invoke` / `listen`, and panel registration. |
 
-Register panels with `definePanel(ctx, entry)`. A `PanelEntry` contains `id`, `label`, `icon`, and `render`, with optional `order` and `locale`. The entry uses `sidebar.panellist`; its content uses `main`. The returned `PanelHandle` exposes `select()`, `close()`, and `dispose()`.
+Panels register with `definePanel(ctx, entry)`. `PanelEntry` has `id`, `label`, `icon`, `render`, and optional `order` and `locale`; the entry registers into `sidebar.panellist` and its content into `main`. The returned `PanelHandle` exposes `select()`, `close()`, and `dispose()`.
 
-The current [`dsh-tauri-extension`](./dsh-tauri-extension) and [`dsh-tauri-scheduler`](./dsh-tauri-scheduler) use this entry point. The retired `dsh-tauri-panel` package's `panel.protocol` and `sidebar.panel.action` have no compatibility path.
+[`dsh-tauri-extension`](./dsh-tauri-extension) and [`dsh-tauri-ui`](./dsh-tauri-ui) use this bridge. The removed `dsh-tauri-panel`'s `panel.protocol` and `sidebar.panel.action` have no compatibility path.
 
-Windows are hosted by `tauri-runtime-electron` inside Electron; host commands, CSP, and ACL stay in Rust, and the embedded client reaches allowlisted commands through parent-window messages.
+Windows are hosted in Electron by `tauri-runtime-electron`; host commands, CSP, and ACL remain on the Rust side, and the embedded client reaches whitelisted commands through parent-window messages.
 
 ## Compatibility and security boundaries
 
-- The desktop currently recommends Harness **0.2.1-rc.5** and accepts **0.2.1-rc.1** as its minimum. Acceptance does not guarantee every API; adapters probe actual services and capabilities.
-- Embedded-carrier authentication applies only when the desktop injects `DSH_TAURI_EMBEDDED=1`. Independently launched `dsh web` retains browser-session authentication.
-- Tauri calls pass through parent-window messages. The desktop shell verifies the iframe source and origin and executes only allowlisted commands. Without the host bridge, calls fail rather than gaining other native permissions.
-- The client bridge runs only in an embedded environment. If it is missing or fails to initialize, dependent desktop navigation and native calls have no general fallback.
+- The desktop supports the Harness 0.3 series, starting at **0.3.0-alpha.1**. The minimum does not guarantee every API exists; adaptation depends on the actual service and capability detection.
+- The host enables embedded carrier auth adaptation only when the desktop injects `DSH_TAURI_EMBEDDED=1`. Standalone `dsh web` keeps browser-session auth.
+- Tauri calls are forwarded through parent-window messages. The desktop shell checks the iframe source and origin and only executes whitelisted commands; calls fail when the host bridge is missing rather than gaining other native permissions.
+- The client bridge is enabled only in the embedded environment. If the plugin is missing or fails to initialize, dependent desktop navigation and native calls have no generic fallback.
 
 <Warning>
-  Message validation is not an execution sandbox. Harness and plugins can execute local code; profiles are not operating-system sandboxes.
+  Message validation is not an execution sandbox. Harness and plugins can execute local code; profiles are not OS sandboxes.
 </Warning>
 
-[View source](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages/builtin-plugin-tauri)
+[Source](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages/builtin-plugin-tauri)

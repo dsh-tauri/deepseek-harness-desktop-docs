@@ -1,49 +1,48 @@
 ---
 title: Quickstart
-description: Run DeepSeek Harness locally in a lightweight, zero-setup desktop app.
+description: Run DeepSeek Harness locally through a lightweight, zero-setup desktop app.
 ---
 
-DeepSeek Harness Desktop packages the local runtime, Harness core, plugin management,
-and updates behind a native Tauri shell whose window and interface render in the bundled
-Chromium runtime. Install it and start working—without setting up Node.js, pnpm, or Docker yourself.
+DeepSeek Harness Desktop uses a Rust/Tauri desktop shell (windows and UI rendered by the bundled Electron / Chromium runtime) to manage the local runtime, Harness cores, plugins, and updates in one place. No manual Node.js, pnpm, or Docker setup is needed.
 
 <Frame>
-  <img src="/images/home-overview.png" alt="DeepSeek Harness Desktop overview" />
+  <img src="/images/home-overview.png" alt="DeepSeek Harness Desktop main interface" />
 </Frame>
 
 <CardGroup cols={3}>
   <Card title="Install" icon="download" href="./installation">
-    Choose the right installer for Windows, macOS, or Linux.
+    Pick an installer for Windows, macOS, or Linux.
   </Card>
   <Card title="First run" icon="play" href="./getting-started/first-run">
-    Let the app prepare its local runtime and open Harness.
+    Let the app prepare local dependencies and open Harness.
   </Card>
   <Card title="Understand the architecture" icon="diagram-project" href="./architecture/overview">
-    Learn how the desktop shell, Harness service, and plugins fit together.
+    See how the desktop shell, Harness service, and plugins cooperate.
   </Card>
 </CardGroup>
 
-## What the desktop app adds
+## What the desktop provides
 
-- A native Tauri 2 + Electron runtime shell; the interface does not depend on the system WebView.
-- Guided runtime and Harness core installation with regional download fallbacks.
-- Profile, core, and plugin controls in one bilingual interface.
-- Registered `dsh` / `pnpm` commands for new terminal sessions.
-- 13 first-party built-in plugins plus optional community presets.
-- Desktop and Harness core updates without rebuilding your environment.
+- A desktop shell built on Tauri 2 commands and ACL with the Electron runtime hosting windows and UI; no system WebView dependency.
+- The bundled Electron runtime also provides Node; npm / pnpm and Harness core installs use regional download fallbacks, with no standalone Node download.
+- A bilingual UI for profiles, cores (including ASAR / directory formats), and plugins.
+- `dsh` / `pnpm` commands registered for new terminal sessions.
+- 8 first-party built-in plugins and 14 optional community presets; the default profile enables the official plugin market.
+- SSH remote machine connections and sync, model configuration, native notifications, and session archiving.
+- Independent update mechanisms for the desktop app and Harness cores.
 
 <Warning>
-  Harness can execute code on your computer. Use trusted repositories and plugins,
-  review requested permissions, and prefer isolated workspaces for untrusted code.
+  Harness can execute code on your computer. Use only trusted repositories and plugins, review requested permissions,
+  and use isolated workspaces for untrusted code.
 </Warning>
 
-## Choose your path
+## Choose a path
 
 <CardGroup cols={2}>
-  <Card title="I want to use the app" icon="desktop" href="./guides/workspaces-and-sessions">
-    Learn the everyday workflow for sessions, profiles, cores, and plugins.
+  <Card title="Use the desktop app" icon="desktop" href="./guides/workspaces-and-sessions">
+    Learn day-to-day sessions, profiles, cores, and plugins.
   </Card>
-  <Card title="I want to contribute" icon="code-pull-request" href="./development/setup">
+  <Card title="Contribute" icon="code-pull-request" href="./development/setup">
     Set up the React 19 and Rust/Tauri development environment.
   </Card>
 </CardGroup>

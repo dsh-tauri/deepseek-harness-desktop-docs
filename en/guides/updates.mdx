@@ -1,37 +1,39 @@
 ---
 title: Updates
-description: Update the desktop and Harness core separately, preserving local work and checking recovery scope.
+description: Update the desktop app, Harness core, and plugins separately, and check local work and recovery scope.
 ---
 
-The desktop and Harness core update independently. Save active tasks and repository changes before choosing the corresponding entry point.
+The desktop app, Harness core, and plugins update separately. Save active tasks and repository changes first, then choose the matching entry.
 
-## Choose an update entry point
+## Choose an update entry
 
-| Component | Entry point | What to check |
+| Component | Entry | Notes |
 | --- | --- | --- |
-| Desktop app | **Help → Check for updates** | Download and restart when prompted; use the official Release's platform assets. When installed by a system package manager such as Copr, update through that manager instead |
-| Managed Harness core | Update prompt or **Configuration → Core Engine** | Choose compatible versions only; no desktop reinstall is needed |
-| Optional plugins | **Configuration → Plugins** | Check sources, versions, and errors; restart the service when prompted |
+| Desktop app | **Help → Check for updates** | Download and open the installer when prompted; platform assets follow the official Release. Installs managed by system package managers (such as Copr or the glibc 2.28 compatibility package) update through that channel or by re-downloading the same compatible package |
+| Managed Harness core | Update prompt or **Configuration → Core** | Choose only compatible versions; no desktop reinstall is needed. Bundled offline cores follow the latest compatible stable release |
+| Optional plugins | **Configuration → Plugins** | Check source, version, and errors; restart the service when prompted |
 
-The desktop checks for managed-core updates. Network failures do not cause it to delete installed cores, but missing components on first installation still need downloading. The recommended core is `0.2.1-rc.5`; the minimum accepted version is `0.2.1-rc.1`, subject to compatibility rules. Preview cores above the recommended version do not trigger automatic update prompts; download them manually from the **Core Engine** panel.
+The desktop checks for updates at startup or on demand, uses the proxy settings, and verifies SHA-256 against release digests when available; downloaded installers are handed to the system handler and handoff copies are kept for up to a week. Installations that cannot be replaced in place on Linux disable in-app updates and point to the original channel.
+
+The desktop filters Harness cores by the [resource manifest](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/apps/desktop/src-tauri/resources/manifest.jsonc) and plugin compatibility rules: only the 0.3 series starting at `0.3.0-alpha.1` is supported, and no fixed recommended core is declared. Preview versions are not offered as automatic updates but can be downloaded manually in the **Core** panel. The core format (ASAR / directory) switch is chosen per version in **Core → Advanced options**.
 
 {/* <!-- [Desktop and Harness update dialogs](/images/updates.webp) --> */}
 
-## Update safely
+## Safe updates
 
 <Steps>
-  <Step title="Save your work">Wait for commands and file writes to finish, then commit or separately back up important changes. Profile backups do not include workspaces or complete session history.</Step>
-  <Step title="Read release notes">Check versions, platforms, and compatibility requirements; upstream and plugin updates can change behavior.</Step>
-  <Step title="Apply the update">Use the corresponding entry point, keep the app and network available, and wait for the restart.</Step>
+  <Step title="Save your work">Wait for commands and file writes to finish, commit or back up important changes; profile backups exclude workspaces and full session history.</Step>
+  <Step title="Read the release notes">Check version, platform, and compatibility requirements; upstream and plugin updates can change behavior.</Step>
+  <Step title="Apply the update">Use the matching entry, keep the app and network available, and wait for the restart to finish.</Step>
   <Step title="Verify recovery">Check the active profile, core source, models, and plugins, then send a small test task.</Step>
 </Steps>
 
-## Problems after updating
+## After an update
 
-Copy runtime logs first, then try an installed compatible core or a plugin recovery entry point. Avoid repeated resets or deletion of profiles and application data. Check and back up the relevant directories before destructive repairs.
+Copy the runtime logs first, then try an installed compatible core or the plugin recovery entry. Do not repeatedly reset or delete profiles or app data; check and back up relevant directories before destructive repairs.
 
 <Warning>
-  Profile backups cover only the active profile directory, not workspaces or complete session data. See [Profiles and cores](./profiles-and-cores) for profile details.
+  Profile backups cover only the active profile directory and cannot replace workspace and full session data backups. See [Profiles and cores](./profiles-and-cores).
 </Warning>
 
-See [Troubleshooting](../help/troubleshooting) for startup problems or [Profiles and cores](./profiles-and-cores) for version selection.
+For startup issues see [Troubleshooting](../help/troubleshooting); for version selection see [Profiles and cores](./profiles-and-cores).

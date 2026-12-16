@@ -1,41 +1,41 @@
 ---
 title: Workspaces and sessions
-description: Start Harness sessions in the right workspace and keep code changes isolated.
+description: Start Harness sessions in the right workspace and isolate code changes.
 ---
 
-A workspace is the directory where a task operates; a session records the conversation and tool activity. Check the path and branch before sending a task, and state which changes you authorize.
+A workspace is the directory a task operates in; sessions store conversations and tool activity. Confirm the path and branch before sending a task, and state the permitted scope of changes.
 
 ## Start a session
 
 <Steps>
-  <Step title="Choose a workspace">Open the target repository or directory and confirm the displayed path. Git features require Git installed on your system.</Step>
-  <Step title="Create a session">Choose a model and describe the expected result, prohibited operations, and verification. Keep each session focused on one clear objective.</Step>
-  <Step title="Review results">Inspect tool activity, file diffs, and test results before deciding whether to commit, publish, or keep changes.</Step>
+  <Step title="Choose a workspace">Open the target repository or directory and confirm the shown path; Git features need a system-installed Git.</Step>
+  <Step title="Create a session">Select a model and describe the expected result, disallowed actions, and verification. Keep one clear goal per session.</Step>
+  <Step title="Review the results">Inspect tool activity, diffs, and test results before committing, publishing, or keeping changes.</Step>
 </Steps>
 
 <Frame>
-  <img src="/images/workspaces-sessions.png" alt="Workspace selector and session list" />
+  <img src="/images/workspaces-sessions.png" alt="Workspace picker and session list" />
 </Frame>
 
-## Separate concurrent changes with worktrees
+## Isolate concurrent changes with worktrees
 
-The built-in [worktree integration](../built-in-plugins/dsh-tauri-worktree) can create a separate Git worktree and branch for a task, rather than writing directly in the main checkout.
+The default desktop profile enables the official worktree tool bundle (`@deepseek-ai/dsh-experimental-tool-worktree`), creating an isolated Git worktree and branch for a task instead of writing directly into the main checkout.
 
-1. Explicitly request that the task run in a worktree.
-2. Review diffs, verification results, and uncommitted changes in the isolated session.
-3. To bring the work back to the local repository, explicitly approve checkout and name the target branch.
+1. Explicitly ask for the task to run in a worktree.
+2. Inspect diffs, verification results, and uncommitted state in the isolated session.
+3. Bring changes back only with explicit approval for checkout and a target branch.
 
 <Warning>
-  A completed task or merged PR is not checkout authorization. Checkout removes the isolated worktree. Commit work you need to preserve, and choose to carry staged changes when needed. Do not assume unstaged or untracked files will be brought back automatically.
+  Finishing a task or merging a PR does not authorize checkout. Checkout removes the isolated worktree; commit work you need to keep first and choose which staged changes to carry. Do not assume unstaged or untracked files come back automatically.
 </Warning>
 
-Use [session archives](../built-in-plugins/dsh-tauri-archive) to organize history; archiving does not save every uncommitted worktree change.
+Session archiving organizes history, see [Archive](../built-in-plugins/dsh-tauri-archive); it does not preserve uncommitted changes in worktrees.
 
-## Safety boundaries
+## Security boundaries
 
 - A workspace path is not a permission sandbox; actual tool permissions and approvals apply.
-- Git worktrees separate branches and files, not processes, networks, or credentials.
-- Profiles separate configuration and plugin environments, not all session data.
-- Keep secrets out of prompts, source, and public logs; review generated commands as code.
+- Git worktrees separate branches and files, not processes, network, or credentials.
+- Profiles separate configuration and plugin environments and are not independent session data spaces.
+- Do not put keys in prompts, source code, or public logs; treat generated commands as code to review.
 
-Use real operating system isolation for untrusted repositories. See [Data, privacy, and security](../help/data-and-privacy) for storage and backup scope.
+Use real OS isolation for untrusted repositories. See [Data, privacy, and security](../help/data-and-privacy) for data locations and backup scope.

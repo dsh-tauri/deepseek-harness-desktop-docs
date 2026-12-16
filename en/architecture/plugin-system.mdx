@@ -1,62 +1,60 @@
 ---
 title: Plugin system
-description: Understand plugin delivery, profile scope, desktop integration, and recovery.
+description: Understand plugin distribution, profile scope, desktop integration, and recovery.
 ---
 
-Harness plugins can extend the host runtime, contribute tools, and add UI integrations.
-The desktop app adds lifecycle management and a controlled bridge to native features.
+Harness plugins extend the host runtime, contribute tools, and add UI integrations. The desktop provides lifecycle management and controlled native bridging.
 
-{/* <!-- [Plugin host, client, and Tauri bridge](/images/plugin-architecture.webp) --> */}
+{/* <!-- [Plugin host side, client side, and the Tauri bridge](/images/plugin-architecture.webp) --> */}
 
 ## Responsibilities
 
 | Component | Responsibility |
 | --- | --- |
-| Harness host plugin | Registers tools, routes, system context, and lifecycle hooks |
-| Client plugin | Adds panels or UI behavior to the Harness web application |
-| Tauri bridge plugin | Exposes approved desktop commands and events to the embedded client |
-| Desktop manager | Installs, upgrades, removes, repairs, and reports plugin state |
-| Profile | Owns its plugin declarations and configuration |
+| Harness host plugins | Register tools, routes, system context, and lifecycle hooks |
+| Client plugins | Add panels or UI behavior to the Harness web app |
+| Tauri bridge plugins | Expose approved desktop commands and events to the embedded client |
+| Desktop manager | Install, upgrade, remove, repair, and report plugin state |
+| Profiles | Hold their own plugin declarations and configuration |
 
 ## Built-in plugins and recovery
 
-Before Harness starts, the desktop checks the active profile and restores missing integrations or outdated paths from bundled copies. Failures are logged.
-The built-in bridge can recover automatically, but first-time preparation of runtimes, the core, and selected community plugins still needs network access.
+Before Harness starts, the desktop checks the active profile and restores missing or stale integrations from the copies bundled with the installer; failures are logged.
+Built-in bridges recover automatically, but preparing npm / pnpm, cores, and selected community plugins still needs the network for the first time.
 
-The current [release manifest](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/apps/desktop/src-tauri/resources/manifest.jsonc) lists 13 packages under `plugins.built-in`:
+The current [release manifest](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/apps/desktop/src-tauri/resources/manifest.jsonc) `plugins.built-in` contains 8 built-in packages:
 
-| Role | Built-in packages |
+| Division | Built-in packages |
 | --- | --- |
-| Native bridge and UI | `dsh-tauri`, `dsh-tauri-ui`, `dsh-tauri-mobile-ui` |
-| Workspaces, sessions, and archive | `dsh-tauri-worktree`, `dsh-tauri-archive`, `dsh-tauri-rightclick` |
-| Configuration and connections | `dsh-tauri-extension`, `dsh-tauri-model`, `dsh-tauri-remote` |
-| Background and system features | `dsh-tauri-scheduler`, `dsh-tauri-pet`, `dsh-tauri-notification` |
+| Style layer | `dsh-taiwind` |
+| Native bridge, UI, and skill management | `dsh-tauri`, `dsh-tauri-ui`, `dsh-tauri-extension` |
+| Archive, models, and notifications | `dsh-tauri-archive`, `dsh-tauri-model`, `dsh-tauri-notification` |
+| Remote connections | `dsh-tauri-remote` |
 
-Mobile UI adapts the browser interface; Remote manages SSH and inbound sharing. The local Codex / Claude Code kernel entry left the built-in set and is now provided by the DSH Third Kernel community preset.
+Built-in plugins are packed into installer resources with `pnpm deploy`; debug builds discover workspace `packages/*` directly. The default `desktop` profile also enables the official worktree and official plugin market bundles and seeds the default plugin market index.
 
-Preset and community plugins are installed, upgraded, or removed as needed. The manifest's `plugins.depercated` list holds deprecated IDs (including `dsh-tauri-kernel`, `dsh-tauri-ssh`, and `dsh-win-terminal-inspector`); the desktop filters those IDs out of the installed list and recovery paths.
+Presets and community plugins are installed, upgraded, or removed on demand. The manifest's `plugins.depercated` lists deprecated IDs (including `dsh-tauri-kernel`, `dsh-tauri-ssh`, `dsh-tauri-scheduler`, `dsh-tauri-mobile-ui`, `dsh-tauri-worktree`, `dsh-tauri-pet`, `dsh-tauri-rightclick`), and the desktop removes those packages from the active profile before startup; built-ins skip that cleanup and are kept by startup self-healing.
 
 ## Local paths and hot reload
 
-Besides registry sources, plugins can be mounted from a local directory: the spec is normalized to `link:` plus an absolute path, so the profile stores a link declaration to the source directory rather than a copy.
+Besides registry sources, plugins can be mounted from local directories: specs normalize to `link:` plus an absolute path, and the profile stores a link to the source directory without copying source files.
 
-The desktop keeps a separate HMR patch layer for these plugins. Before Harness starts, the mounted local source directories become watch roots, written to `cordis.hmr.patch.yml` in application data and injected with `--patch` into the core's `@deepseek-ai/dsh-hmr`. That file is independent of profile patches you write by hand and is removed when the switch is off or no local plugin is mounted.
+The desktop maintains a separate HMR patch layer for these plugins. Before Harness starts, mounted local source directories become watch roots, are written to `cordis.hmr.patch.yml` in application data, and injected with `--patch` into the core's `@deepseek-ai/dsh-hmr`. The file is independent of user-written profile patches and is removed when the switch is off or no local plugins exist.
 
-The patch layer only defines the watch scope: the core's HMR performs the actual reload, disposing and re-importing the plugin and rebuilding its fiber without restarting the Harness service. Ignore rules cover `node_modules`, hidden directories, and `cache` and `data` directories.
+The patch layer only controls the watched scope: the core HMR performs the actual hot reload, disposing and re-importing the plugin to rebuild its fiber without restarting the Harness service. Ignore rules cover `node_modules`, hidden directories, and `cache` / `data` directories.
 
-## Communication path
+## Communication paths
 
-Mobile UI only adapts the client. Remote communicates through its host HTTP routes. Features needing native desktop capabilities use this bridge path:
+Remote, Model, Extension, Archive, and Notification communicate through their own host HTTP routes (prefixes such as `/api/tauri/remote`, `/api/tauri/model`, `/api/tauri/extension`, `/api/tauri/archive`, `/api/tauri/notification`). The bridge path for native desktop capabilities is:
 
-1. The embedded Harness client invokes an integration exposed by its client plugin.
+1. The embedded Harness client calls integrations exposed by client plugins.
 2. The plugin sends a structured request through the desktop bridge.
-3. Tauri command handlers validate the operation and call the responsible Rust service.
-4. Results or lifecycle events return to the client and update its panel state.
+3. A Tauri command validates the operation and calls the matching Rust service.
+4. Results or lifecycle events return to the client and update panel state.
 
 <Warning>
-  Plugin installation is code installation. Profile scoping prevents configuration
-  collisions, not malicious filesystem, process, credential, or network access. Review
-  third-party source and pin trusted versions where possible.
+  Installing a plugin installs code. Profile scope prevents configuration conflicts but cannot block malicious files, processes, credentials, or network access.
+  Review third-party source and pin trusted versions where possible.
 </Warning>
 
-For user-facing operations, see [Plugins](../guides/plugins).
+See [Plugins](../guides/plugins) for user operations.

@@ -1,0 +1,18 @@
+---
+title: DSH Tailwind
+description: Learn about the shared Tailwind CSS layer used by plugin UIs.
+---
+
+`dsh-taiwind` is the shared Tailwind CSS layer shipped with the desktop. Client packages of installed plugins compile into one unified stylesheet instead of bundling their own base styles.
+
+## Role and boundaries
+
+- Provides shared Tailwind CSS bases and utilities for plugin clients; plugin UIs such as DSH Tauri UI and DSH Tauri Extension depend on it.
+- Has no settings page, commands, panels, or host routes.
+- Installed and repaired automatically as a built-in plugin; its version follows the resolved dependencies and has no manual update entry.
+
+<Warning>
+  The style layer is not a security boundary; plugin UI still runs within the Harness client permissions.
+</Warning>
+
+[Source](https://github.com/hairyf/dsh-taiwind) · [Built-in plugins overview](./overview)

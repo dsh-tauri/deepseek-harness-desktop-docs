@@ -1,48 +1,48 @@
 ---
 title: First run
-description: Prepare the local runtime, choose plugins, and open Harness for the first time.
+description: Prepare local dependencies and the core, choose presets, and open Harness for the first time.
 ---
 
-First launch prepares the local Harness service, then loads its Web interface in the desktop window. Stay online and keep the app open during downloads and verification.
+The first launch prepares the local Harness service, then loads its web UI into the desktop window. Standard installers need a network connection; keep the app running while it downloads and verifies components. Offline Bundle builds skip these downloads.
 
 <Steps>
   <Step title="Prepare dependencies">
-    The desktop checks for compatible runtimes and downloads managed Node.js, pnpm, and a prebuilt Harness core when needed. Supported downloads can use regional fallback sources.
+    The desktop checks for a compatible local toolchain and downloads managed npm CLI, pnpm, and a compatible prebuilt Harness core when missing. The bundled Electron runtime provides Node in Node mode; no standalone Node download is needed.
   </Step>
   <Step title="Choose optional presets">
-    The guide offers twelve community presets. DSH NearToken, DSH Better Sidebar, and DSH Rewind are selected by default; deselect or skip them and install later through plugin management. See [Plugins](../guides/plugins) for the full list.
+    The wizard shows the manifest's `recommended` chips and pre-selects entries with `checked`: DSH NearToken, DSH Better Sidebar, DSH Rewind, and DSH Niubash on Windows are selected by default; DS Bot, DSH Harness Remote, and DSH Office Kit are recommended but not pre-selected. You can uncheck or skip them and install later from plugin management. See [Plugins](../guides/plugins) for the full list.
   </Step>
   <Step title="Open Harness">
-    First installation creates and uses the built-in `desktop` profile. The service listens locally by default, with `http://127.0.0.1:3080` as its preferred address; it can use another available port if needed.
+    The first install creates and uses the built-in `desktop` profile and enables the official worktree and official plugin market bundles for it. The service listens on loopback only, preferring `http://127.0.0.1:3080`; if the port is busy it uses another free port.
   </Step>
   <Step title="Configure a model">
-    Add provider credentials in Harness **Settings → Models**, then select a model in the session and send a small test task.
+    Add provider credentials in Harness **Settings → Models**, return to a session, select a model, and send a small test task.
   </Step>
 </Steps>
 
 <Tabs>
   <Tab title="First-run downloads">
     <Frame>
-      <img src="/images/first-run-download.png" alt="First-run Harness core download progress" />
-    </Frame>
+    <img src="/images/first-run-download.png" alt="Harness core download progress during the first run" />
+  </Frame>
   </Tab>
   <Tab title="Choose recommended plugins">
     <Frame>
-      <img src="/images/first-run-plugins.png" alt="Selecting recommended plugins during first run" />
+      <img src="/images/first-run-plugins.png" alt="Selecting recommended plugins on first run" />
     </Frame>
   </Tab>
 </Tabs>
 
-## Verify setup
+## Verify the setup
 
-The window should show the Harness session interface. Release builds enable [CLI integration](../guides/cli-integration) by default; open a **new terminal** and run:
+The window should show the Harness session UI. Release builds enable [CLI integration](../guides/cli-integration) by default; open a **new terminal** and run:
 
 ```bash
 dsh --help
 ```
 
 <Note>
-  The local service is not shared by default. For phone access, use **Share** at the top to enable authenticated LAN sharing or a public tunnel; see [Mobile remote access](../guides/mobile-remote-access). For another computer, see the [Remote access plugin](../built-in-plugins/dsh-tauri-remote). Never expose an unauthenticated service directly to the internet.
+  The local service is not shared by default. Use the built-in [Remote plugin](../built-in-plugins/dsh-tauri-remote) SSH features to connect to Harness on other machines; to expose this machine's Harness to phone or web clients, install the recommended DSH Harness Remote preset. Never expose an unauthenticated service directly to the public internet.
 </Note>
 
-See [Troubleshooting](../help/troubleshooting) if downloads or startup fail, or [Configure a model](./configure-model) for model setup.
+If downloads or startup fail, read [Troubleshooting](../help/troubleshooting); for model setup see [Configure a model](./configure-model).

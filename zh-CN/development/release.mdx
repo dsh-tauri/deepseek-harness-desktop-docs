@@ -15,26 +15,26 @@ pnpm build:plugins
 pnpm typecheck
 pnpm lint
 node node_modules/vitest/vitest.mjs run --project unit
-pnpm tauri build
+pnpm build:desktop
 ```
 
-`pnpm tauri build` 先通过 `pnpm build:plugins` 与 `pnpm build` 生成插件和前端，再编译并打包 Rust 应用与 Electron 运行时。按[测试与质量检查](./testing)补齐 E2E 与 Rust 检查；平台包需要兼容系统及对应签名工具。
+`pnpm build:desktop` 通过 `tauri build` 先构建插件与前端，再编译并打包 Rust 应用、内置插件资源与 Electron 运行时。按[测试与质量检查](./testing)补齐 E2E 与 Rust 检查；平台包需要兼容系统及对应签名工具。
 
 ## 当前发布产物
 
-当前桌面源码为 `0.30.3`。[`v0.30.3`](https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.30.3) 实际提供以下安装包：
+当前桌面源码为 `0.38.1`。[`v0.38.1`](https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.38.1) 实际提供以下安装包：
 
 | 平台 | 发布资产 |
 | --- | --- |
-| Windows x64 | `.exe`，以及英文 `.msi` |
-| macOS Apple Silicon | `aarch64.dmg` |
-| macOS Intel | `x64.dmg` |
-| Linux x64 | `amd64.AppImage`、`amd64.deb` |
+| Windows x64 | `_x64-setup.exe`、`_x64_en-US.msi` |
+| Windows ARM64 | `_arm64-setup.exe`、`_arm64_en-US.msi` |
+| macOS Apple Silicon | `_aarch64.dmg` |
+| macOS Intel | `_x64.dmg` |
+| Linux x64 | `_amd64.AppImage`、`_amd64.deb`、`_amd64-glibc228.deb` |
 | Linux ARM64 | `aarch64.AppImage`、`arm64.deb` |
-| Android | `.apk`，桌面端发布后追加 |
-| iOS | 未签名 `.ipa`，桌面端发布后追加；另有 TestFlight 渠道 |
+| 离线 Bundle | Windows x64 `.exe`、Linux x64 `.deb`、macOS `_x64.dmg` 与 `_aarch64.dmg` |
 
-离线 **Bundle** 由单独的[捆绑版工作流](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/.github/workflows/release-bundle.yml)在正式发布成功后追加构建，当前最新正式版没有 Bundle 资产。不要把预发布标为稳定版，或从源码与 CI 目标推断未发布的架构。
+`_amd64-glibc228.deb` 面向 UOS 20 / Debian 10（glibc 2.28、OpenSSL 1.1），关闭应用内自动更新。发布资产不含 Android APK、iOS IPA 或 TestFlight 条目，移动端已迁出本仓库。
 
 {/* <!-- [GitHub Actions 发布流水线](/images/release-pipeline.webp) --> */}
 
@@ -44,9 +44,10 @@ pnpm tauri build
 
 1. 对齐 package、Cargo 与 Tauri 版本、发布说明和双语文档。
 2. 完成前端类型检查、lint、Vitest 与跨平台 Rust 检查。
-3. 并行构建 Windows、两种 macOS 架构及两种 Linux 架构产物；验证签名、公证与安装行为。
+3. 并行构建 Windows（x64 / ARM64）、macOS（x64 / arm64）、Linux（x64 / arm64）与 `glibc 2.28` 兼容包；验证签名、公证与安装行为。
 4. 单一发布任务汇总成功产物；预发布标记为 prerelease，稳定版才更新 latest。
+5. 稳定版发布成功后，[捆绑版工作流](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/.github/workflows/release-bundle.yml)追加 4 个离线 Bundle：Windows x64、Linux x64、macOS x64 与 arm64。
 
-夜间版工作流每天构建 `main`，以 `0.0.0-nightly.<日期>.<sha>` 写入两个预发布 Release，并保留最近 10 天。
+夜间版工作流每天构建 `main`，写入预发布 Release，并按保留窗口裁剪旧夜间资产。
 
 <Warning>不得在日志、文档、Pull Request 或 fixture 中暴露签名证书、公证凭据或更新密钥。</Warning>

@@ -1,0 +1,34 @@
+---
+title: Remote access
+description: Connect to Harness on another computer over SSH, or expose local Harness to phone and web clients with a community preset.
+---
+
+The desktop no longer bundles LAN sharing, Cloudflare tunnels, or mobile installers. Phone access is provided by the community **DSH Harness Remote** preset or third-party remote solutions; connecting to Harness on other computers still uses the built-in SSH remote plugin.
+
+## Remote menu
+
+The desktop's top **Remote** menu lists the local environment, SSH remote machines that are connected and ready, and (after installing and authorizing DSH Harness Remote) remote devices from that service:
+
+- **Local**: switch back to Harness on this computer.
+- **Remote machines**: switch to or open an SSH remote instance in a new window; see the [Remote access plugin](../built-in-plugins/dsh-tauri-remote) for connection and machine management.
+- **Remote devices**: switch to a device view provided by DSH Harness Remote or open it in a new window; close other windows using the same profile first.
+
+## Phone and web access
+
+1. Install the recommended **DSH Harness Remote** preset in the first-run wizard or **Configuration → Plugins → Open presets**.
+2. Follow that plugin's setup to authorize access; it uses end-to-end encrypted P2P / relay connections and needs no public port.
+3. Pick a remote device in the **Remote** menu, or connect directly from its web or mobile client.
+
+Desktop Releases no longer include Android APKs, iOS IPAs, or TestFlight invitations; DSH Mobile has moved to [hairyf/dsh-mobile-lite](https://github.com/hairyf/dsh-mobile-lite) for separate maintenance. Remote access is not read-only: authorized devices can use sessions, tools, and granted permissions on this computer. Authorize only trusted devices, keep links, QR codes, and access codes private, and never expose an unauthenticated service.
+
+<Warning>
+  Remote access and session continuation do not replace tool-permission approvals. Do not expose the Harness service directly to the public internet; prefer authenticated and encrypted solutions.
+</Warning>
+
+## Security boundaries
+
+- SSH uses your local keys / credentials to reach the remote host, and the remote instance can execute code and access the network.
+- Third-party remote solutions are responsible for their own authentication, encryption, and vulnerability maintenance; review their source and maintenance before installing.
+- Profiles, workspaces, and remote device windows are not OS sandboxes.
+
+[Remote access plugin](../built-in-plugins/dsh-tauri-remote) · [Troubleshooting](../help/troubleshooting)

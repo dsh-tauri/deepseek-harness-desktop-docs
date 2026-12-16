@@ -1,14 +1,14 @@
 ---
 title: Archive
-description: Find, restore, or delete archived chats.
+description: Search, restore, or permanently delete archived chats.
 ---
 
-`dsh-tauri-archive` adds **Settings → Archived chats** and replaces workspace deletion in the workspace menu with archiving.
+`dsh-tauri-archive` provides **Settings → Archived sessions** and turns the delete action in the workspace menu into archiving.
 
 <Tabs>
-  <Tab title="Archived chats">
+  <Tab title="Archived sessions">
     <Frame>
-      <img src="/images/dsh-tauri-session.png" alt="Archived chats page in Settings with search, sorting, project filter, and unarchive" />
+      <img src="/images/dsh-tauri-session.png" alt="Archived sessions settings page with search, sort, project filter, and unarchive" />
     </Frame>
   </Tab>
   <Tab title="Workspace menu">
@@ -20,18 +20,18 @@ description: Find, restore, or delete archived chats.
 
 ## Actions
 
-- Search, sort, group, or filter archived chats by project.
-- Unarchive a session to restore its original workspace group.
-- Archive a workspace's sessions from its menu.
-- Permanently delete one or all archived chats after confirmation.
+- Search, sort, group, or filter archived sessions by project.
+- Unarchive a session to restore it to its original workspace group.
+- Archive the sessions of a workspace from its menu.
+- Permanently delete single or all archived sessions after confirmation.
 
 ## Data and boundaries
 
-- The host `WorkspaceRegistry` owns archive state; the plugin keeps no separate archive ledger.
-- Host routes use `/api/tauri/archive/session`.
+- Archive state lives in the host's `WorkspaceRegistry`; there is no separate archive ledger.
+- Host route prefix: `/api/tauri/archive/session`.
 
 <Warning>
-  Permanent deletion removes archive records and persisted session directories. Unarchiving cannot recover them. Back up chats you need before deleting.
+  Permanent deletion removes the archive record and the session's persisted directory and cannot be undone by unarchiving. Back up chats you need before deleting.
 </Warning>
 
 [Source](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages/builtin-plugin-archive)

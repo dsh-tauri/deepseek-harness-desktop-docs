@@ -1,42 +1,42 @@
 ---
 title: DSH Tauri UI
-description: Understand the desktop settings sidebar and its compatibility fallback.
+description: Learn about the desktop-style settings sidebar and its capability fallbacks.
 ---
 
-`dsh-tauri-ui` provides the desktop settings sidebar, session-entry adaptations, and shared UI components. Harness and plugins still register the settings content; there is no separate settings data model.
+`dsh-tauri-ui` provides the desktop settings sidebar, session entry adaptations, and shared UI components. Settings content is still registered by Harness and individual plugins; it does not keep a separate settings model.
 
-## Open settings and return to your session
+## Open settings and return to a session
 
 <Steps>
-  <Step title="Open settings">Open the sidebar from the Harness settings entry and use search to filter sections.</Step>
-  <Step title="Choose a section">The sidebar renders official and plugin settings through `settings.section`, updating with the language and registered content.</Step>
-  <Step title="Return to the app">Closing the sidebar restores the content column and sidebar interactions. Background content and Better Sidebar are not interactive while settings are open.</Step>
+  <Step title="Open settings">Open the sidebar from the Harness settings entry and filter sections with search.</Step>
+  <Step title="Choose a section">The sidebar renders official and plugin settings through `settings.section`, updating with locale and registered content.</Step>
+  <Step title="Return to the app">Closing the sidebar restores the content column and sidebar interaction. Background content and Better Sidebar are disabled while settings are open.</Step>
 </Steps>
 
-The settings entry uses `sidebar.settings`, and the sidebar renders in `shell.overlay`. The desktop host can also open a specific section through a `dsh://settings:open` message.
+The settings entry registers in `sidebar.settings`, and the sidebar renders in `shell.overlay`. The desktop host can also open a specific section through the `dsh://settings:open` message.
 
 ## Session experience
 
 | Entry | Behavior |
 | --- | --- |
-| Sidebar New Session and the ungrouped row's `+` | When supported, creates an ungrouped session at the host-resolved `$DSH_HOME/ungrouped`, without a project workspace. |
-| Start-page workspace picker | Selects a workspace, or an ungrouped session when supported. |
-| Resume button in the composer | Offered when the composer is empty, the session has stopped, and the last turn ended with `aborted`, `error`, or `interrupted`. |
-| IM panel | Appears when `dsh-im` provides its client service in the desktop iframe. The duplicate settings entry is hidden and restored if the service goes away. |
+| Sidebar new-session and the `+` on ungrouped rows | Creates an ungrouped session when available; the host resolves its working directory to `$DSH_HOME/ungrouped` without attaching a project workspace. |
+| Start-page workspace picker | Lets you choose a workspace, or an ungrouped session when supported. |
+| Continue from the composer | Shows a continue button when input is empty, the session is stopped, and the last turn ended with `aborted`, `error`, or `interrupted`. |
+| IM panel | Shows a separate panel when `dsh-im` in the desktop iframe provides the client service and hides the duplicate settings entry; restores it when the service goes away. |
 
-## Capability-based fallback
+## Capability fallbacks
 
-Fallback depends on the renderer, adapters, and services actually available. A core version alone does not guarantee every entry point.
+Fallbacks depend on the actual renderer, adapters, and services; you cannot infer every entry from the core version alone.
 
-| Missing capability or condition | Behavior |
+| Missing capability or condition | Handling |
 | --- | --- |
-| General `SlotOutlet` unavailable, or a mobile device detected | Does not register the desktop settings sidebar; keeps the official settings dialog. |
-| `composer.workspace-less` unavailable | Keeps the official workspace picker and button behavior instead of forcing ungrouped sessions. |
-| Ungrouped-directory route unavailable | Warns and uses the core's default working directory without blocking session creation. |
-| Shortcut catalog, session events, or IM service unavailable | Omits the corresponding shortcut hints, resume button, or IM panel. |
+| Generic `SlotOutlet` unavailable | Does not register the desktop settings sidebar and keeps the official settings dialog. |
+| `composer.workspace-less` unavailable | Keeps the official workspace picker and button behavior; does not force ungrouped sessions. |
+| Ungrouped-directory route unavailable | Falls back to the core default working directory with a warning and does not block new sessions. |
+| Shortcut catalog, session events, or IM service unavailable | Hides the corresponding shortcut hints, continue button, or IM panel. |
 
 <Note>
-  These are embedded Harness settings, not the native desktop Configuration window. Profile, core, and runtime management remain in the desktop shell. Ungrouped sessions are not file-access sandboxes.
+  This is embedded Harness settings, not the native desktop Configuration. Profiles, cores, and runtime management still belong to the desktop shell; ungrouped sessions are not a file-access sandbox.
 </Note>
 
-[View source](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages/builtin-plugin-ui)
+[Source](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages/builtin-plugin-ui)

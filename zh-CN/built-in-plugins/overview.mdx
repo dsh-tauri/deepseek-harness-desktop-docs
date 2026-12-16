@@ -3,10 +3,10 @@ title: 内置插件概览
 description: 了解 DeepSeek Harness Desktop 随安装包提供的第一方桌面插件及其职责边界。
 ---
 
-当前桌面端随资源分发 13 个第一方插件；启动前检查并恢复缺失或不一致的副本。
+当前桌面端随资源分发 8 个第一方插件；启动前检查并恢复缺失或不一致的副本。
 
 <Note>
-  推荐内核为 **0.2.1-rc.5**，桌面声明的兼容最低版本为 **0.2.1-rc.1**。内置插件均要求 `dsh >= 0.2.1-rc.1`；低于该版本的内核即使本地已安装也不会被启用。
+  当前支持的内核最低版本为 **0.3.0-alpha.1**，仅支持 0.3 系列；不再声明固定的推荐内核。内置插件均要求与该基线兼容，低于最低版本的内核即使本地已安装也不会被启用。
 </Note>
 
 {/* <!-- [当前内置插件及其依赖关系](/images/built-in-plugins-overview.webp) --> */}
@@ -14,52 +14,37 @@ description: 了解 DeepSeek Harness Desktop 随安装包提供的第一方桌�
 ## 插件列表
 
 <CardGroup cols={2}>
+  <Card title="DSH Tailwind" icon="palette" href="./dsh-taiwind">
+    插件界面共享的 Tailwind CSS 样式层。
+  </Card>
   <Card title="DSH Tauri" icon="arrows-left-right" href="./dsh-tauri">
-    桌面桥、导航与面板入口。
+    桌面桥、原生功能与面板入口。
   </Card>
   <Card title="DSH Tauri UI" icon="sidebar" href="./dsh-tauri-ui">
-    桌面设置与能力缺失时的降级。
+    桌面设置侧栏、设置分区与共享 UI 组件。
   </Card>
-  <Card title="移动端界面" icon="mobile-screen" href="./dsh-tauri-mobile-ui">
-    手机浏览器的触控侧栏、输入与设置适配。
+  <Card title="DSH Tauri Extension" icon="puzzle-piece" href="./dsh-tauri-extension">
+    在插件页管理 DSH 技能（Skills）。
   </Card>
-  <Card title="第三方内核" icon="microchip" href="./dsh-tauri-kernel">
-    已迁移：接入本机 Codex 与 Claude Code 的方式改由社区插件 DSH Third Kernel 提供。
+  <Card title="DSH Tauri Archive" icon="archive" href="./dsh-tauri-archive">
+    会话归档与恢复。
   </Card>
-  <Card title="工作树" icon="code-branch" href="./dsh-tauri-worktree">
-    隔离 Git 工作树；检出须用户明确批准。
+  <Card title="DSH Tauri Model" icon="sliders" href="./dsh-tauri-model">
+    模型提供商、模型与参数配置。
   </Card>
-  <Card title="插件与扩展" icon="puzzle-piece" href="./dsh-tauri-extension">
-    插件管理、技能（Skills）、技能来源与 MCP 管理。
-  </Card>
-  <Card title="定时任务" icon="calendar" href="./dsh-tauri-scheduler">
-    定时任务、独立会话与执行记录。
-  </Card>
-  <Card title="归档管理" icon="archive" href="./dsh-tauri-archive">
-    聊天归档、恢复与确认删除。
-  </Card>
-  <Card title="宠物" icon="cat" href="./dsh-tauri-pet">
-    桌宠资源与会话活动状态。
-  </Card>
-  <Card title="右键菜单" icon="ellipsis" href="./dsh-tauri-rightclick">
-    会话、工作区、文本和链接的右键操作。
-  </Card>
-  <Card title="模型配置" icon="sliders" href="./dsh-tauri-model">
-    提供商、模型与端点兼容设置。
-  </Card>
-  <Card title="远程访问" icon="server" href="./dsh-tauri-remote">
-    SSH 远端连接与同步、局域网与公网隧道共享。
+  <Card title="DSH Tauri Remote" icon="server" href="./dsh-tauri-remote">
+    SSH 远端机器连接、同步与远端内核管理。
   </Card>
   <Card title="DSH Tauri Notification" icon="bell" href="./dsh-tauri-notification">
-    完成提醒、审批与问题通知。
+    回合完成提醒、审批与提问通知。
   </Card>
 </CardGroup>
 
 ## 分发与权限
 
-- 清单以当前桌面 `plugins.built-in` 为准；`dsh-tauri-kernel`、`dsh-tauri-ssh` 等已移入 `depercated` 弃用名单，不再随包分发。
-- 社区预设另行安装；扩展面板的插件页只是 Harness 内置插件页的入口，不包含插件市场。
-- 插件市场由预设 `dshmarket` 提供，不是内置能力。
+- 清单以当前桌面 `plugins.built-in` 为准；`dsh-tauri-kernel`、`dsh-tauri-ssh`、`dsh-tauri-scheduler`、`dsh-tauri-mobile-ui`、`dsh-tauri-worktree`、`dsh-tauri-pet`、`dsh-tauri-rightclick` 等已移入 `depercated` 弃用名单，启动时会从活动档案中移除。
+- 社区预设另行安装；内置插件可在桌面**配置 → 插件**中停用，但不会随预设向导分发。
+- 默认 `desktop` 档案启用官方插件市场 bundle，并写入默认目录源；社区插件市场 `DSH Market` 仍是可选预设。
 - “内置”不提供额外操作系统沙箱。Harness 与插件仍可执行本地代码。
 
 [插件管理](../guides/plugins) · [当前源码](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages)

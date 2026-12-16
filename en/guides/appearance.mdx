@@ -1,46 +1,46 @@
 ---
 title: Appearance
-description: Adjust desktop colors, interface scale, sidebar layout, and transparency.
+description: Adjust desktop palettes, UI scaling, sidebar layout, and transparency effects.
 ---
 
-Open **Configuration → Appearance** in the desktop title bar. These options are saved on this device. They do not sync to other Harness clients or change the display on your phone.
+Open **Configuration → Appearance** from the desktop title bar. These options are stored only on this computer and are not synced to other Harness clients.
 
 <Frame>
-  <img src="/images/appearance.png" alt="Desktop Configuration dialog open on Appearance" />
+  <img src="/images/appearance.png" alt="Appearance settings in the desktop configuration dialog" />
 </Frame>
 
-## Colors and interface scale
+## Palette and UI scaling
 
 | Option | Purpose |
 | --- | --- |
-| Colour palette | Choose Default, Nord, Solarized, Forest, Amber, GitHub, GitHub Dimmed, or GitHub High Contrast |
-| Interface scale | Adjust text and controls on this device; available from `50%–200%` in `10%` increments, with a default of `100%` |
-| Terminal mode | Collapse the sidebar to give content more space; keep the original fonts rather than switch to a command-line terminal |
+| Color palette | Choose Default, Nord, Solarized, Forest, Amber, GitHub, GitHub Dimmed, or GitHub High Contrast |
+| UI scaling | Adjust local text and control size from `50%–200%` in `10%` steps, default `100%` |
+| Terminal mode | Collapses the sidebar to give the content area more room; keeps existing fonts and does not become a command-line terminal |
 
-Palettes support both light and dark interfaces. With terminal mode enabled, you can still use the top-left sidebar button to reveal the sidebar.
+Palettes adapt separately to light and dark themes. With terminal mode on, click the top-left sidebar button to expand the sidebar again.
 
-## Transparency and background blur
+## Transparency and blur
 
 <Frame>
-  <img src="/images/transparent.png" alt="Desktop Configuration dialog open on transparency settings" />
+  <img src="/images/transparent.png" alt="Transparency and background blur settings in the desktop configuration dialog" />
 </Frame>
 
 1. Turn on **Enable native transparency**.
-2. Quit the app completely and reopen it when prompted. Closing to the tray does not restart the app. Turning native transparency off also requires a complete quit and reopen.
-3. Adjust background opacity and choose whether to keep the content area opaque and enable background blur.
+2. Fully quit and reopen the app when prompted. Closing to the tray is not a restart; turning native transparency off also requires a full restart.
+3. Adjust background opacity and whether to keep a solid content area and background blur.
 
 | Option | Behavior |
 | --- | --- |
-| Keep content area opaque | Keep the main content area opaque while allowing desktop colors to show through the window background and sidebar |
-| Background opacity | Available from `20%–100%`; lower values make the background more transparent, and `100%` makes it opaque |
-| Background blur | Use system backdrop effects on Windows and macOS; Linux behavior depends on the compositor |
+| Keep content area opaque | Keeps the main content area solid while the window background and sidebar let desktop colors show through |
+| Background opacity | `20%–100%`; lower is more transparent, `100%` is opaque |
+| Background blur | Uses system background effects on Windows and macOS; on Linux it depends on the compositor |
 
-Each time you enable native transparency, it starts with **`80%` background opacity, background blur enabled, and the content area kept opaque**. You can then adjust these options. Text and menus stay opaque.
+Enabling native transparency starts from **80% background opacity, blur on, opaque content area**, which you can then adjust. Text and menus stay opaque.
 
-The actual transparency and blur effects depend on your window system. If the background makes reading difficult, increase opacity or keep the content area opaque. To disable transparency completely, turn off native transparency, then quit and reopen the app.
+Actual transparency and blur depend on the window system. If the background hurts readability, raise opacity or keep the content area opaque first; to turn transparency off completely, disable it and fully restart.
 
-## Restore defaults
+## Reset defaults
 
-Click **Restore defaults** to restore the default palette and `100%` interface scale, disable terminal mode, native transparency, background blur, and the opaque-content option, and reset background opacity to `100%`. If native transparency was enabled, you still need to quit completely and reopen the app.
+Click **Reset to defaults** to restore the default palette and `100%` scaling, and turn off terminal mode, native transparency, background blur, and the opaque-content option, resetting background opacity to `100%`. If native transparency was enabled, a full restart is still required.
 
-See [Desktop settings](./settings) for service, profile, plugin, and core engine configuration.
+See [Desktop settings](./settings) for service, profile, plugin, and core configuration.

@@ -3,24 +3,30 @@ title: 数据管理
 description: 查看数据目录与占用空间，迁移到新位置或回滚。
 ---
 
-从桌面标题栏打开**运行配置 → 数据**，查看当前位置和占用空间。档案配置与迁移见 [Profile 与内核](./profiles-and-cores)；默认数据路径见[数据、隐私与安全](../help/data-and-privacy)。
+从桌面标题栏打开**配置 → 数据**，查看当前位置和占用空间。档案配置与迁移见 [Profile 与内核](./profiles-and-cores)；默认数据路径见[数据、隐私与安全](../help/data-and-privacy)。
 
 <Frame>
   <img src="/images/data-management-overview.png" alt="数据页中的当前目录、DSH_HOME、迁移入口与占用空间" />
 </Frame>
+
+## 数据目录是什么
+
+桌面端与官方 `dsh` 共用同一个 `$DSH_HOME`：设置了环境变量 `DSH_HOME` 时使用它，否则默认为 `~/.dsh`（Windows 为 `C:\Users\<你>\.dsh`）。会话、附件、档案与插件缓存都在这里；它与应用数据目录（存放设置、日志与托管依赖，例如 Windows 的 `%APPDATA%\dsh-tauri`）分开。
 
 ## 迁移数据目录
 
 Windows、macOS 和 Linux 正式版支持迁移；Debug 固定使用 `~/.dsh.dev`，不支持此操作。
 
 1. 保存工作，关闭其他使用该目录的桌面端、CLI 和网页客户端。
-2. 选择新位置的上级目录，填写目录名或留空沿用，点击**预检**，核对来源、目标与可用空间。
+2. 选择新位置的上级目录，填写目录名或留空沿用，点击**预检**，核对来源、目标、文件数、链接与可用空间。
 3. 点击**开始迁移**并确认。程序停止本机服务，复制并校验数据，将旧目录改名保留，再更新用户级 `DSH_HOME`。
 4. 等待完成，确认会话、档案和插件正常；重开已打开的终端以读取新变量。
 
 <Frame>
   <img src="/images/data-management-migration.png" alt="迁移数据目录的确认对话框与预检结果" />
 </Frame>
+
+迁移会改写用户级环境变量：Windows 写入 `HKCU\Environment`，macOS / Linux 写入受管理的用户配置文件块。已经打开的终端不会自动刷新。
 
 ## 回滚到旧位置
 

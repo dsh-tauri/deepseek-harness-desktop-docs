@@ -1,21 +1,19 @@
 ---
 title: Installation
-description: Download desktop installers for Windows, macOS, and Linux, or mobile resources for Android and iOS.
+description: Download the Windows, macOS, or Linux desktop installer and choose a standard or offline Bundle build.
 ---
 
 import { ReleaseDownloads } from "/snippets/downloads.jsx"
 
-Download an installer for your platform and architecture. Standard installers download compatible runtimes and a prebuilt Harness core on first launch; you do not need to configure Node.js, pnpm, or Docker yourself.
+Download the installer that matches your platform and architecture. Standard installers download missing npm, pnpm, and the prebuilt Harness core on first launch; Node is provided by the bundled Electron runtime, so you do not need to set up Node.js, pnpm, or Docker yourself.
 
 ## Choose a version and download
 
 <ReleaseDownloads lang="en" />
 
-The **Mobile** tab provides Android APKs, iOS IPAs, checksums, and the TestFlight invitation. See [Mobile remote access](./guides/mobile-remote-access) to connect to your computer.
-
 ## Bundled installers (Bundle)
 
-The version selector above lists **Bundle** downloads separately for each release:
+The version selector above lists **Bundle** downloads for each release separately:
 
 | Platform | Bundle installer |
 | --- | --- |
@@ -24,27 +22,27 @@ The version selector above lists **Bundle** downloads separately for each releas
 | macOS Intel | `Deepseek.Harness.Desktop_Bundle_<version>_x64.dmg` |
 | Linux x64 (Debian / Ubuntu) | `Deepseek.Harness.Desktop_Bundle_<version>.deb` |
 
-Bundles include runtimes, Harness, and built-in plugins to reduce first-launch downloads. Model access and later updates may still need a network connection. Releases without Bundles do not show this download list.
+Bundle builds include npm, pnpm, and the packaged dsh core (ASAR archive), so the first launch needs no downloads; Git still requires a system install or the optional bundled MinGit. Model access, plugin installation, and later updates may still need networking. If the selected release has no Bundle, that list is not shown.
 
-## Systems and installers
-
-These are the actual release assets and system requirements:
+## Platforms and installers
 
 | Platform | Requirements and architecture | Installer |
 | --- | --- | --- |
-| Windows | Windows 10+; x64 | `.exe` / `_x64_en-US.msi` |
+| Windows | Windows 10+; x64 / ARM64 | `_x64-setup.exe` / `_x64_en-US.msi`, `_arm64-setup.exe` / `_arm64_en-US.msi` |
 | macOS | macOS 12+; Apple Silicon / Intel | `_aarch64.dmg` / `_x64.dmg` |
-| Linux | x64 / ARM64; glibc up to 2.35 (built on Ubuntu 22.04) | `.deb` / `.AppImage` |
+| Linux | x64 / ARM64; glibc 2.35 ceiling (built on Ubuntu 22.04) | `.deb` / `.AppImage` |
 
-The interface renders in the Chromium runtime bundled with the installer, so it does not depend on the system WebView. Available architectures and installer types depend on the selected release's actual assets. Git features such as worktrees also require Git installed on your system.
+- `_amd64-glibc228.deb` targets UOS 20 / Debian 10 (glibc 2.28, OpenSSL 1.1) on x64; that build disables in-app updates, so upgrade by downloading the same compatible package again.
+- The UI is rendered by the bundled Electron / Chromium runtime and does not depend on the system WebView. Architectures and installer types follow the actual assets in the selected release.
+- Git-backed features such as worktrees still require a system Git installation.
 
-On macOS, you can also use Homebrew:
+macOS also supports installation through Homebrew:
 
 ```bash
 brew install dsh-tauri/desktop/deepseek-harness
 ```
 
-On Fedora 43+ (x64 / ARM64), install from the Copr repository. Updates then follow `dnf upgrade`, and in-app updates are turned off; switch to `dsh-tauri-beta` for pre-releases (mutually exclusive with `dsh-tauri`):
+On Fedora 43+ (x64 / ARM64), install from the Copr repository. Updates follow `dnf upgrade` and in-app updates are disabled; install `dsh-tauri-beta` for pre-releases (it conflicts with `dsh-tauri`):
 
 ```bash
 sudo dnf copr enable fairyband/dsh-tauri
@@ -53,22 +51,22 @@ sudo dnf install dsh-tauri
 
 ## Install and launch
 
-1. Run the installer; allow file execution first if using AppImage.
+1. Run the installer; on AppImage, allow the file to execute first.
 2. Open **DeepSeek Harness Desktop** from the application menu.
-3. Keep the app open and stay online while completing [First run](./getting-started/first-run).
+3. Keep the network and app running, and follow [First run](./getting-started/first-run) to prepare dependencies and the core.
 
-Model requests, plugin installation, and updates may still need network access.
+Model requests, plugin installation, and updates may still require networking.
 
-## Platform issues
+## Platform notes
 
 <AccordionGroup>
   <Accordion title="Windows security prompt">
-    Confirm the installer came from the official Release, then allow it to run. The installer already bundles a Chromium runtime, so WebView2 is not required.
+    Confirm the installer comes from the official Releases before allowing it to run. The installer already bundles the Electron / Chromium runtime, so WebView2 is not required.
   </Accordion>
-  <Accordion title="macOS blocks first launch">
-    Verify the download source, then allow the app in **System Settings → Privacy & Security**.
+  <Accordion title="macOS blocks the first launch">
+    After verifying the download source, allow the app under **System Settings → Privacy & Security**.
   </Accordion>
-  <Accordion title="Window display issues on Linux">
-    Prefer `.deb` and confirm the desktop compositor is available. If the window or pet overlay renders incorrectly, enable the XWayland option in pet settings and restart the app. See [Troubleshooting](./help/troubleshooting).
+  <Accordion title="Window rendering issues on Linux">
+    Prefer `.deb` and make sure the desktop compositor works. If problems persist, keep the logs and include your desktop environment and graphics driver details; see [Troubleshooting](./help/troubleshooting).
   </Accordion>
 </AccordionGroup>

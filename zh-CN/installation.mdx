@@ -1,17 +1,15 @@
 ---
 title: 安装
-description: 下载 Windows、macOS、Linux 桌面安装包及 Android、iOS 移动端资源。
+description: 下载 Windows、macOS、Linux 桌面安装包，并选择普通版或离线 Bundle。
 ---
 
 import { ReleaseDownloads } from "/snippets/downloads.jsx"
 
-下载与你的平台和架构匹配的安装包。常规安装包首次启动会下载兼容的运行时和预构建 Harness 内核，无需自行配置 Node.js、pnpm 或 Docker。
+下载与你的平台和架构匹配的安装包。普通安装包首次启动会下载缺失的 npm、pnpm 与预构建 Harness 内核；Node 由安装包内置的 Electron 运行时提供，无需自行配置 Node.js、pnpm 或 Docker。
 
 ## 选择版本并下载
 
 <ReleaseDownloads lang="zh-CN" />
-
-**移动端**标签页提供 Android APK、iOS IPA、校验文件和 TestFlight 邀请；连接电脑见[手机远程访问](./guides/mobile-remote-access)。
 
 ## 捆绑版（Bundle）
 
@@ -24,19 +22,19 @@ import { ReleaseDownloads } from "/snippets/downloads.jsx"
 | macOS Intel | `Deepseek.Harness.Desktop_Bundle_<版本>_x64.dmg` |
 | Linux x64（Debian / Ubuntu） | `Deepseek.Harness.Desktop_Bundle_<版本>.deb` |
 
-Bundle 随包携带运行时、Harness 与内置插件，减少首次启动下载；模型访问与后续更新仍可能需要联网。所选版本没有 Bundle 时，上方不会显示该列表。
+Bundle 内置 npm、pnpm 与打包好的 dsh 内核（ASAR 归档），首次启动无需下载；Git 仍需系统安装，或使用构建时可选捆绑的 MinGit。模型访问、插件安装与后续更新仍可能需要联网。所选版本没有 Bundle 时，上方不会显示该列表。
 
 ## 系统与安装包
 
-以下为实际发布资源与系统要求：
-
 | 平台 | 要求与架构 | 安装包 |
 | --- | --- | --- |
-| Windows | Windows 10+；x64 | `.exe` / `_x64_en-US.msi` |
+| Windows | Windows 10+；x64 / ARM64 | `_x64-setup.exe` / `_x64_en-US.msi`、`_arm64-setup.exe` / `_arm64_en-US.msi` |
 | macOS | macOS 12+；Apple Silicon / Intel | `_aarch64.dmg` / `_x64.dmg` |
 | Linux | x64 / ARM64；glibc 2.35 上限（基于 Ubuntu 22.04 构建） | `.deb` / `.AppImage` |
 
-界面由安装包内置的 Chromium 运行时渲染，不依赖系统 WebView。架构和安装包类型以所选版本的实际资源为准。Git 工作树等 Git 功能还需要系统安装 Git。
+- 面向统信 UOS 20 / Debian 10（glibc 2.28、OpenSSL 1.1）的 x64 系统提供 `_amd64-glibc228.deb`；该构建关闭应用内自动更新，升级时重新下载同名兼容包。
+- 界面由安装包内置的 Electron / Chromium 运行时渲染，不依赖系统 WebView。架构和安装包类型以所选版本的实际资源为准。
+- Git 工作树等 Git 功能还需要系统安装 Git。
 
 macOS 也可通过 Homebrew 安装：
 
@@ -55,7 +53,7 @@ sudo dnf install dsh-tauri
 
 1. 运行安装包；AppImage 需先允许文件执行。
 2. 从应用菜单打开 **DeepSeek Harness Desktop**。
-3. 保持网络和应用开启，按[首次运行](./getting-started/first-run)完成依赖安装。
+3. 保持网络和应用开启，按[首次运行](./getting-started/first-run)完成依赖与内核准备。
 
 模型请求、插件安装和更新仍可能需要联网。
 
@@ -63,12 +61,12 @@ sudo dnf install dsh-tauri
 
 <AccordionGroup>
   <Accordion title="Windows 安全提示">
-    先确认安装包来自官方 Release，再按系统提示允许运行。安装包已内置 Chromium 运行时，不需要另外安装 WebView2。
+    先确认安装包来自官方 Release，再按系统提示允许运行。安装包已内置 Electron / Chromium 运行时，不需要另外安装 WebView2。
   </Accordion>
   <Accordion title="macOS 阻止首次启动">
     验证下载来源后，在**系统设置 → 隐私与安全性**中允许应用运行。
   </Accordion>
   <Accordion title="Linux 下窗口显示异常">
-    优先使用 `.deb` 并确认桌面合成器可用。窗口显示或桌宠定位异常时，可在 Pets 设置中开启 XWayland 选项后重启应用，见[故障排除](./help/troubleshooting)。
+    优先使用 `.deb` 并确认桌面合成器可用。仍异常时保留日志并附上桌面环境与显卡驱动信息，见[故障排除](./help/troubleshooting)。
   </Accordion>
 </AccordionGroup>

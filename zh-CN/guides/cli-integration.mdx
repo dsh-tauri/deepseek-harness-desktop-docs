@@ -1,9 +1,9 @@
 ---
 title: CLI 集成
-description: 验证桌面端提供的 dsh 命令并了解 PATH 与 shell 配置变化。
+description: 验证桌面端提供的 dsh 命令并了解 PATH、Node 与 shell 配置变化。
 ---
 
-正式版默认启用 CLI 集成，注册轻量 `dsh` shim，使用兼容的系统 Node.js 或托管运行时启动 Harness CLI。
+正式版默认启用 CLI 集成，注册轻量 `dsh` shim。shim 使用兼容的系统 Node.js/npm，否则回退到随包 Electron 运行时的 Node 模式启动 Harness CLI。
 
 ## 验证命令
 
@@ -37,11 +37,15 @@ dsh --help
 
 Unix 集成不会重写整个 shell 配置，但会修改相关启动文件；关闭集成会移除托管块。检测到用户自行安装的同名命令时会保留它，实际使用哪个命令仍以 shell 解析结果为准。
 
-Shim 优先使用受支持的系统 Node.js，否则回退到应用托管运行时。pnpm 同样优先用户命令，再使用托管版本。
+## Node 与托管依赖
+
+- 安装包内置的 Electron 运行时同时是唯一的随包 Node：dsh、npm、pnpm 与终端 shim 在需要时通过 `ELECTRON_RUN_AS_NODE=1` 进入 Node 模式。
+- 自动模式下优先使用兼容的用户 Node / npm / pnpm；也可以在**配置 → 环境**中切换工具链模式（仅 DSH 使用自带运行时、始终使用自带运行时）并查看各工具来源。
+- 旧的独立 Node 下载目录（`runtime/`、`dependencies/node/`）会在启动时清理；不再下载独立 Node。
 
 ## 找不到命令
 
-1. 在桌面**配置 → 应用**确认 CLI 集成已开启，并检查注册状态。
+1. 在桌面**配置 → 环境**确认命令行集成已开启，并检查注册状态。
 2. 打开新终端进程，确认 shim 目录位于 `PATH`。
 3. 检查是否解析到其他已安装的 `dsh`；按界面提示修复集成。
 4. 仍失败时保留错误，查阅[故障排除](../help/troubleshooting)。

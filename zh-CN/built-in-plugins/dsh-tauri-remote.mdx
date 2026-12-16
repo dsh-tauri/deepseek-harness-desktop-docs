@@ -1,56 +1,51 @@
 ---
 title: 远程访问
-description: 通过 SSH 使用远端 Harness，或把本机 Harness 分享给可信设备。
+description: 通过 SSH 连接远端 Harness，同步插件与技能，并管理远端核心版本。
 ---
 
-在 Harness **设置 → 远程访问**管理两个方向：连接其他机器上的 Harness，或让手机等设备访问本机。`dsh-tauri-remote` 已接替旧 `dsh-tauri-ssh`；SSH、局域网监听与公网隧道默认关闭。
+`dsh-tauri-remote` 在 Harness **设置 → 服务器**中管理 SSH 远端机器与同步；SSH 与同步默认关闭，需在分区右上角开启。桌面顶部的远端菜单可切换本地与 SSH 机器，或在新窗口中打开远端实例。
 
-{/* <!-- [远程访问设置的 SSH、同步与共享标签页；遮盖主机信息和凭据](/images/dsh-tauri-remote.webp) --> */}
+{/* <!-- [服务器设置中的 SSH 机器列表、连接状态与同步页面；遮盖主机信息和凭据](/images/dsh-tauri-remote.webp) --> */}
 
 ## SSH 连接远端机器
 
-1. 打开**连接 SSH**，启用连接，选择 `~/.ssh/config` 别名或**添加机器**。
-2. 检查主机、用户和 SSH 端口；按需设置远端端口、Profile 或启动命令。
-3. 点击**测试**或**连接**；成功后**打开**远端窗口。
-4. 在发起端的**同步远端**选择第三方插件与用户级 Skills。
+1. 打开 Harness **设置 → 服务器**，开启分区右上角开关。
+2. 在**连接 SSH**页签选择 `~/.ssh/config` 自动发现的别名，或**添加机器**。
+3. 检查主机、用户与 SSH 端口；按需设置远端端口、Profile、启动命令、颜色和认证方式（agent、密钥密码或密码）。
+4. 点击**测试连接**或**连接**；成功后点击**打开**在新窗口中使用远端实例。
+5. 在**同步远端**页签选择已连接机器，勾选要发送的第三方插件与用户级 Skill，点击**同步所选**。
 
 | 默认项 | 值或行为 |
 | --- | --- |
 | SSH / 远端 Web 端口 | `22` / `3080` |
 | 远端 Profile | `remote` |
+| 远端数据根 | `~/.dsh-desktop`（运行时、依赖与实例） |
+| 主机密钥 | TOFU：首次连接记录，后续变更会被拒绝 |
 | 登录凭证 | 本机 SSH agent、密钥；可设置密码或私钥口令 |
 | 手动机器与配置别名 | 同 ID 的手动机器优先 |
 | 桌面内置插件 | 连接时自动同步；不在手动同步列表中 |
-| 第三方插件 / Skills | 远端执行 `dsh plugin add` / 写入 `~/.dsh/skills` |
+| 第三方插件 / Skill | 远端执行 `dsh plugin add` / 写入 `~/.dsh/skills` |
 
-本地 `file:`、`link:`、`workspace:` 和 HTTP URL 插件依赖不能手动同步。Skills 可从本机 `$DSH_HOME/skills` 与 `~/.agents/skills` 选择。
+本地 `file:`、`link:`、`workspace:` 和 HTTP URL 插件依赖不能手动同步。Skills 可从本机 `$DSH_HOME/skills` 等用户级目录选择。
 
 ### 远端未安装 Harness
 
-使用**一键安装 dsh**下载、校验并部署到远端 `~/.dsh-desktop`，随后自动连接。此流程支持 Linux x64、Linux arm64 与 macOS Intel；不支持远端 Windows 或 macOS Apple Silicon。Linux arm64 使用 npm 包并在远端安装依赖，其余使用预打包 ZIP。
+使用**安装 DSH**下载、校验并部署到远端 `~/.dsh-desktop`，随后自动连接。此流程支持 Linux x64、Linux arm64 与 macOS Intel；不支持远端 Windows 或 macOS Apple Silicon。Linux arm64 使用 npm 包并在远端安装依赖，其余使用预打包 ZIP。
 
 安装可能把本机 `$DSH_HOME/.env` 中的 `DEEPSEEK_API_KEY` 与可选 `DEEPSEEK_BASE_URL` 写入远端 `~/.dsh/.env`；已有远端密钥不覆盖。检查安装结果，无本机密钥时在远端模型页配置。
 
-## 分享本机给手机或其他设备
+## 远端核心
 
-在**远程访问**页签选择局域网监听地址，或启动 Cloudflare 公网隧道，再分享链接或二维码。隧道支持免账号 Quick 模式和使用 Tunnel Token、公开主机名的具名模式；公网隧道可独立于局域网监听开启。
+在桌面**配置 → 核心**的远端机器区域，可查看已连接机器的当前核心、已安装槽位与档案，并按需下载安装指定兼容版本；当前激活与切换仍以只读信息展示。
 
-通过界面开启共享时会启用认证。临时配对码 5 分钟有效，使用后轮换；设备配对后会记住授权。永久访问码重新生成只使旧码失效，不撤销已授权会话；要清除全部设备与会话授权，使用**撤销配对授权**。
+## 远程设备
 
-操作步骤见[手机远程访问](../guides/mobile-remote-access)。手机界面由[移动端界面插件](./dsh-tauri-mobile-ui)适配。
+安装推荐的 **DSH Harness Remote** 预设并完成其授权后，顶部远端菜单还会列出该服务下的远程设备，可切换到设备视图或在新窗口打开。该能力由社区预设提供，不随桌面内置；切换设备前需关闭使用同一档案的其他窗口。
 
-## 数据与可信边界
+## 安全边界
 
-| 数据 | 当前默认路径 |
-| --- | --- |
-| 机器配置，含已保存凭据 | `$DSH_HOME/remote/machines.json` |
-| SSH 主机指纹 | `$DSH_HOME/remote/known-hosts.json` |
-| 共享、访问码与隧道配置 | `$DSH_HOME/remote/access.json` |
+- 远端实例运行在远端主机上，可执行代码并访问网络；本机 SSH 凭证与远端文件都在其权限范围内。
+- 主机信任与连接认证不等于工具权限审批；检查远端 Profile、插件与启动命令。
+- 公网暴露由你选择的远程访问方案负责；不要把无认证的 Harness 服务直接暴露到公网。
 
-`DSH_HOME` 未设置时使用 `~/.dsh`。旧 `ssh/` 下机器与指纹文件会在新文件不存在时迁移，旧文件保留。管理 API 为 `/api/tauri/remote`，仅本机回环来源可管理；远程客户端不能修改 SSH 或共享设置。
-
-- SSH Web 服务通过回环隧道访问，无需公开远端 Web 端口。首次连接自动记录指纹，后续不匹配会拒绝；首次记录不等于预先验证服务器身份。
-- 局域网与公网共享提供可操作的 Harness，不是只读聊天页面。只授权可信设备；链接、访问码、Tunnel Token 与状态文件均应视为敏感数据。
-- 安装与同步会修改远端文件、执行代码，并可能复制 API 密钥；Profile 不是操作系统沙箱。
-
-[插件管理](../guides/plugins) · [源码](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages/builtin-plugin-remote)
+[手机或网页远程访问指南](../guides/remote-access) · [故障排除](../help/troubleshooting)

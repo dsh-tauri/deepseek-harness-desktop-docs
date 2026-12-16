@@ -1,65 +1,65 @@
 ---
 title: Project structure
-description: Navigate the desktop app, native backend, first-party plugins, services, tests, and release automation.
+description: Explore the desktop app, native backend, first-party plugins, services, tests, and release automation.
 ---
 
-The repository is a pnpm workspace: `apps/` holds the desktop and mobile apps, `packages/` holds the first-party plugins, and `crates/` pulls in native dependencies such as the Electron runtime as submodules.
+This is a pnpm workspace: `apps/` holds the desktop app, `packages/` holds first-party plugins, `crates/` brings in native dependencies such as the Electron runtime as submodules, and `source/deepseek-harness` is the upstream submodule.
 
 ```text
 deepseek-harness-desktop/
 ├── apps/
-│   ├── desktop/            # Desktop app
-│   │   ├── src/            # React frontend (Vite + Tailwind CSS 4)
-│   │   └── src-tauri/
-│   │       ├── src/
-│   │       │   ├── bridge/     # Tauri command boundary
-│   │       │   ├── config/     # Paths, constants, and settings
-│   │       │   ├── desktop/    # Windows, menus, and OS integration
-│   │       │   ├── service/    # Runtime and desktop services
-│   │       │   └── task/       # Periodic task entry points
-│   │       ├── resources/      # Runtime manifest and bundled plugin outputs
-│   │       ├── vendor/         # Patched native dependencies
-│   │       └── tauri.conf.json
-│   └── native/             # Expo / React Native mobile app
+│   └── desktop/            # Desktop app
+│       ├── src/            # React frontend (Vite + Tailwind CSS 4)
+│       └── src-tauri/
+│           ├── src/
+│           │   ├── bridge/     # Tauri command boundary
+│           │   ├── config/     # Paths, constants, settings, and ASAR catalog parsing
+│           │   ├── desktop/    # Windows, menus, preload, and system integration
+│           │   ├── logger/     # Logging
+│           │   ├── service/    # Runtime, cores, profiles, plugins, backups, CLI, updates, workflows
+│           │   └── utils/
+│           ├── resources/      # Runtime manifest and built-in plugin artifacts
+│           ├── vendor/         # Patched native dependencies
+│           └── tauri.conf.json
 ├── packages/
-│   ├── builtin-plugin-*/   # First-party plugin sources; builds land in desktop resources
+│   ├── builtin-plugin-*/   # First-party plugin sources packaged into desktop resources
+│   ├── builtin-plugin-bundle/  # Built-in plugin bundle manifest
 │   └── builtin-plugin-config/  # Shared configuration and types
-├── crates/                 # Submodules: electron-rs, tauri-runtime-electron, notification plugin
+├── crates/                 # Submodules: electron-rs, tauri-runtime-electron, notifications
+├── source/deepseek-harness # Upstream Harness submodule
 ├── scripts/                # Plugin build, maintenance, and release scripts
-├── config/                 # Vitest project configuration
+├── config/                 # Vitest project configurations
 ├── tests/                  # Unit tests and desktop E2E
-├── docs/                   # In-repository engineering notes
+├── docs/                   # In-repo engineering docs and specs
 └── .github/workflows/      # CI and release pipelines
 ```
 
 ## Frontend
 
-`apps/desktop/src/` contains components, configuration, hooks, internationalization, layouts, stores, styles, and utilities. It renders installation and loading states, desktop settings, and UI surrounding the embedded Harness client.
+`apps/desktop/src/` contains components, configuration, hooks, i18n, layout, stores, styles, and utilities. It handles install and loading state, desktop settings, the remote menu, and UI around the embedded client.
 
 ## Native backend
 
-The `apps/desktop/src-tauri/src/service/` modules are organized around capabilities such as downloads, core selection, profiles, plugins, CLI integration, updates, workflows, and scheduling. `bridge/` exposes selected capabilities as Tauri commands; UI code should not bypass that boundary. Windows and the event loop run inside Electron through `crates/tauri-runtime-electron`, while Rust keeps commands, CSP, and ACL.
+`apps/desktop/src-tauri/src/service/` is organized by download, core, profile, plugin, CLI, update, backup, data directory, and workflow capabilities.
+`bridge/` exposes selected capabilities as Tauri commands; UI code must not bypass that boundary. The window and event loop run in Electron through `crates/tauri-runtime-electron`, while Rust still owns commands, CSP, and ACL. `config/asar.rs` provides read-only parsing of ASAR archive catalogs.
 
 ## First-party plugins
 
-Each `packages/builtin-plugin-*` directory is its own package; `pnpm build:plugins` deploys them into `apps/desktop/src-tauri/resources/node_modules` at build time. The `plugins.built-in` list in `resources/manifest.jsonc` decides which IDs ship with the app, and plugin sources are no longer hosted in a separate repository.
+Each `packages/builtin-plugin-*` is an independent package built into `apps/desktop/src-tauri/resources/node_modules` by `pnpm build:plugins`. The `plugins.built-in` list in `resources/manifest.jsonc` determines the shipped IDs (including the external style package `dsh-taiwind`); plugin sources are no longer hosted in a separate repository.
 
-{/* <!-- [Source tree and major module ownership](/images/project-structure.webp) --> */}
+{/* <!-- [Source tree and module ownership](/images/project-structure.webp) --> */}
 
-## Where to make a change
+## Where to start
 
 | Change | Start here |
 | --- | --- |
-| React view or state | `apps/desktop/src/` |
+| React views or state | `apps/desktop/src/` |
 | First-party plugins | `packages/builtin-plugin-*/` |
-| Native command contract | `apps/desktop/src-tauri/src/bridge/` |
-| Paths or persisted settings | `apps/desktop/src-tauri/src/config/` |
-| Window, menu, or OS integration | `apps/desktop/src-tauri/src/desktop/` |
-| Core, profile, plugin, CLI, or update behavior | `apps/desktop/src-tauri/src/service/` |
+| Native command contracts | `apps/desktop/src-tauri/src/bridge/` |
+| Paths, settings, or ASAR parsing | `apps/desktop/src-tauri/src/config/` |
+| Windows, menus, or system integration | `apps/desktop/src-tauri/src/desktop/` |
+| Cores, profiles, plugins, backups, CLI, or updates | `apps/desktop/src-tauri/src/service/` |
 | Startup, restart, and process orchestration | `apps/desktop/src-tauri/src/service/workflow/` |
-| Periodic status checks | `apps/desktop/src-tauri/src/task/` |
-| Mobile app | `apps/native/` |
-| CI or packaging | `.github/workflows/`, [Tauri configuration](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/apps/desktop/src-tauri/tauri.conf.json) |
+| CI or packaging | `.github/workflows/`, [Tauri config](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/apps/desktop/src-tauri/tauri.conf.json) |
 
-Keep operating-system differences behind focused Rust services and preserve the release
-and debug isolation model when adding paths, ports, or stores.
+Keep platform differences inside focused Rust services, and preserve release / Debug isolation for new paths, ports, and stores.

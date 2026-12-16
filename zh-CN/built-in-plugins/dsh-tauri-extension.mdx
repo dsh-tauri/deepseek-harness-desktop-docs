@@ -1,41 +1,31 @@
 ---
 title: 插件与扩展
-description: 管理 Skills、技能来源与 MCP 服务器。
+description: 在插件页管理 DSH 技能、导入技能仓库并批量删除用户技能。
 ---
 
-在侧栏打开**扩展**。`dsh-tauri-extension` 提供 **插件**、**技能** 与 **MCP** 三个标签页；**插件**页只是 Harness 内置插件管理页的入口，插件市场由预设 `dshmarket` 提供。
+`dsh-tauri-extension` 在 Harness **插件**页新增**技能**标签页（位于官方 Connectors 之后）。官方插件页仍由 Harness 本身提供，插件市场由官方插件市场 bundle 提供，社区市场 `DSH Market` 是可选预设。
 
-<Tabs>
-  <Tab title="Skills 管理">
-    <Frame>
-      <img src="/images/dsh-tauri-panel-extension.png" alt="扩展面板中的 Skills 管理页面" />
-    </Frame>
-  </Tab>
-  <Tab title="MCP 管理">
-    <Frame>
-      <img src="/images/mcp.png" alt="扩展面板中的 MCP 服务器管理页面" />
-    </Frame>
-  </Tab>
-</Tabs>
+{/* <!-- [插件页中的技能管理标签页、技能卡片与选择模式](/images/dsh-tauri-panel-extension.png) --> */}
 
-## Skills
+## 技能管理
 
-- 搜索、筛选、启停技能，查看内容或打开目录。
-- 导入 GitHub 技能仓库或添加本地技能目录。
-- 编辑可写来源中的技能；删除前检查目标目录。
+- 按名称或描述搜索技能，按来源（全部、仓库、项目、用户、运行时、内置、自定义）筛选。
+- 卡片显示技能名称、描述、来源标签与状态；可停用或启用技能，停用会同时禁止模型与用户 `/` 调用，开启后恢复默认策略。
+- 查看或编辑可写技能：名称（`kebab-case`）、描述、使用时机、Markdown 正文，以及是否允许模型调用、是否允许用户 `/` 调用。
 - **新建技能**打开空白会话并预填 `/skill-creator `，不会自动发送。
-
-## MCP
-
-- 用表单或 JSON 新增、编辑、启停与删除服务器。
-- 从 Claude Code 或 Codex 配置导入，检查连接状态。
-- 配置变更后按提示重启宿主。
+- **导入仓库**接受 GitHub URL 或 `owner/repo`，导入后按仓库分组展示技能；仓库卡片显示仓库 description，空时回退为地址或本地路径，并可打开目录或 GitHub 页面。
+- **选择模式**：整张卡片可点选（无复选框、不改变背景边框），选中图标只在选中时渲染；选择模式下隐藏启停开关与编辑按钮，顶部显示批量操作。技能与仓库卡片都可勾选，技能只允许勾选可删除项。
+- 删除仅针对用户目录中的技能；内置、运行时、项目与只读来源不可删除，符号链接、越界路径与受管目录不会被删除。删除会移除整个用户技能目录，不可撤销。
 
 ## 数据与边界
 
-- 自定义技能及来源记录位于 `$DSH_HOME/skills/`；MCP 配置写入当前 Profile。
+- 用户技能目录为 `$DSH_HOME/skills`；导入的仓库与相关技能文件保存在该目录下的受管子目录。
+- 技能来源还包括项目与用户的 `.dsh` / `.agents` 技能目录、运行时与内置来源；自定义来源目录由扩展登记并保留缺失状态。
 - 宿主路由前缀为 `/api/tauri/extension`。
-- 插件本身不含市场；社区插件与市场见[插件管理](../guides/plugins)。
-- Skills 与 MCP 可触发本地代码执行，导入前确认来源与权限。
+- 技能可以执行本地代码并读取工作区文件；导入或启用前确认来源与权限。
 
-[源码与第三方声明](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages/builtin-plugin-extension)
+<Warning>
+  删除技能或仓库会移除对应文件；批量删除前确认选中项，尤其是自定义技能目录。
+</Warning>
+
+[源码与第三方声明](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages/builtin-plugin-extension) · [插件管理](../guides/plugins)

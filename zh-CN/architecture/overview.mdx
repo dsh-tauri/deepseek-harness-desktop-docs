@@ -23,7 +23,7 @@ DeepSeek Harness Desktop 是 Tauri 2 应用：Rust 负责窗口、命令与系�
 | +-----------+-----------+ |                    v
 +-------------|-------------+      +---------------------------+
               +------------------->| Local Harness service     |
-                 127.0.0.1:<port>  | Node.js / dsh             |
+                 127.0.0.1:<port>  | dsh (Node mode via Electron)|
                                    | Sessions, tools, plugins  |
                                    +-------------+-------------+
                                                  |
@@ -43,7 +43,7 @@ DeepSeek Harness Desktop 是 Tauri 2 应用：Rust 负责窗口、命令与系�
 | 层 | 技术 | 职责 |
 | --- | --- | --- |
 | 桌面 UI | React 19、TypeScript、Vite、Tailwind CSS 4 | 设置、Profile、插件、更新与窗口状态 |
-| 窗口运行时 | Electron（Chromium）与 `tauri-runtime-electron` | 承载桌面窗口与 WebView，由 Rust 侧驱动事件循环、命令与 ACL |
+| 窗口运行时 | Electron 44（Chromium）与 `tauri-runtime-electron` | 承载桌面窗口与 WebView，由 Rust 侧驱动事件循环、命令与 ACL |
 | 原生后端 | Rust 与 Tauri 2 | 运行时发现、下载、服务生命周期、文件、CLI 与系统 API |
 | Harness 服务 | 托管或兼容的本地 `dsh` 内核 | 会话、工具、Profile、插件与本地 Web 应用 |
 | 嵌入客户端 | 回环 URL 上的 Harness Web UI | 桌面窗口内的主要会话体验 |
@@ -52,9 +52,9 @@ DeepSeek Harness Desktop 是 Tauri 2 应用：Rust 负责窗口、命令与系�
 
 <Steps>
   <Step title="解析配置">Rust 确定正式版或 Debug 路径、活动 Profile、首选内核与端口。</Step>
-  <Step title="准备依赖">复用兼容的本地工具或准备托管 Node.js、pnpm 与内核；首次启动需要联网下载缺少的依赖。</Step>
-  <Step title="确保插件">启动服务前检查并恢复活动 Profile 的内置插件。</Step>
-  <Step title="启动并探测 Harness">选定 Node 启动 Harness 入口，传入 `--profile <id> --port <port> --no-open`，然后等待健康检查。</Step>
+  <Step title="准备依赖">复用兼容的本地工具或准备受管的 npm、pnpm 与内核；Node 由随包 Electron 运行时以 Node 模式提供，首次启动只下载缺失的依赖与内核。</Step>
+  <Step title="确保插件">启动服务前检查并恢复活动 Profile 的内置插件，种子默认工作树与官方插件市场 bundle。</Step>
+  <Step title="启动并探测 Harness">使用 Electron 运行时（或兼容的本地 Node）启动 Harness 入口，传入 `--profile <id> --port <port> --no-open`，然后等待健康检查。</Step>
   <Step title="加载客户端">窗口从设置或加载状态切换到本地 Harness UI；默认端口为正式版 `3080`、Debug `3081`，占用时可避让。</Step>
 </Steps>
 

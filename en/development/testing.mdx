@@ -1,13 +1,13 @@
 ---
 title: Testing and quality checks
-description: Run frontend, Rust, mobile, and cross-platform checks before submitting a change.
+description: Run frontend, Rust, and cross-platform checks before submitting changes.
 ---
 
-Run the fastest relevant checks while developing. Before a pull request, add real-process and platform tests for the behavior you changed.
+Run the fastest relevant checks while developing; before opening a Pull Request, add real-process and platform tests according to the scope of the change.
 
 ## JavaScript checks
 
-Prepare workspace build outputs on a fresh checkout. See the [CI workflow](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/.github/workflows/ci.yml) for dependency and E2E setup.
+Prepare workspace build artifacts on first checkout; see the [CI workflow](https://github.com/dsh-tauri/deepseek-harness-desktop/blob/main/.github/workflows/ci.yml) for dependency and E2E setup.
 
 ```bash
 pnpm build:plugins
@@ -16,44 +16,45 @@ pnpm lint
 node node_modules/vitest/vitest.mjs run --project unit
 ```
 
-| Script | Scope | Additional preparation |
+| Script | Scope | Extra preparation |
 | --- | --- | --- |
-| `test:unit` | Vitest unit and component tests | Shared-package and plugin build outputs |
-| `test:e2e:desktop` | Real desktop windows driven over CDP | Debug binary with embedded frontend; CI runs it on Ubuntu, macOS, and Windows |
-| `test:native` | Separate Vitest project for the mobile app | Dependencies under `apps/native/` |
+| `test:unit` | Vitest unit and component tests | Shared package and plugin build artifacts |
+| `test:e2e:desktop` | Real desktop window driven over CDP | Debug binary with the embedded frontend; CI runs on Ubuntu, macOS, and Windows |
+| `test:e2e:desktop:heavy` | Longer desktop E2E scenarios | Same as above |
 
-Use explicit `run` commands as required by the repository's test protocol:
+Pass `run` explicitly per the repository's test protocol, for example:
 
 ```bash
 node node_modules/vitest/vitest.mjs run --project unit
 node node_modules/vitest/vitest.mjs run --project desktop
+node node_modules/vitest/vitest.mjs run --project desktop-heavy
 ```
 
-`pnpm test` selects every Vitest project, not just unit tests. Use isolated test directories and let tests manage their services; never reuse a release service. Mobile tests use their own configuration and stay outside the root `unit` and `desktop` projects.
+`pnpm test` selects every Vitest project, not only frontend unit tests. Use isolated test directories so tests manage the service lifecycle; do not reuse a release service. Mobile has moved out of the repository, so there is no separate native test project.
 
 ## Rust checks
 
-From `apps/desktop/src-tauri/`:
+In `apps/desktop/src-tauri/`:
 
 ```bash
 cargo check --locked
 cargo test --all-features --locked
 ```
 
-The Rust CI matrix covers Ubuntu 22.04 (x64 and arm64), macOS 26 (Apple Silicon and Intel), and Windows, with Rust pinned to `1.98.1` and the prerequisites in [Development setup](./setup).
+CI pins Rust to `1.98.1`; platform dependencies match the [development setup](./setup).
 
 ## Manual scenarios
 
-- Installation and recovery: first download, interruption, retry, local-core reuse, and failed updates.
-- Service lifecycle: health, port fallback and return, restart, shutdown, logs, and release/debug isolation.
-- Profiles and plugins: profile switching, preset or community plugin changes, built-in bridge recovery, and authorization retries when pnpm release-age policy blocks an upgrade.
-- Platform packaging: Windows installers, macOS signing/notarization verification, Linux `.deb`, AppImage, and an XWayland smoke test.
+- Install and recovery: first-run downloads, offline Bundle, local core reuse, ASAR / directory format switching, and dependency-root migration.
+- Service lifecycle: health checks, port fallback, restart, quit, logs, and release / Debug isolation.
+- Profiles and plugins: profile switching, preset pre-selection, skill selection mode and bulk deletion, built-in bridge recovery, and authorization retries when blocked by the pnpm release-age policy.
+- Platform packaging: Windows x64 / ARM64 installers, macOS signing / notarization, Linux `.deb` (including the `glibc 2.28` compatibility package) and AppImage.
 
 {/* <!-- [CI checks and cross-platform test matrix](/images/testing.webp) --> */}
 
-## Before opening a pull request
+## Before opening a Pull Request
 
 - Add or update tests for behavior changes.
-- Confirm no secrets, local paths, or generated application data are committed.
-- Test both release-sensitive and debug-sensitive path or port changes.
-- Document user-visible changes in both documentation languages.
+- Confirm no keys, private local paths, or generated app data are committed.
+- Test both release and Debug when paths or ports change.
+- Sync user-visible changes to both documentation languages.

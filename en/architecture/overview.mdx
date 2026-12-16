@@ -1,18 +1,15 @@
 ---
 title: Architecture overview
-description: Understand how the Tauri shell, local Harness service, and embedded web UI work together.
+description: Understand how the Tauri desktop shell, local Harness service, and embedded web UI cooperate.
 ---
 
-DeepSeek Harness Desktop is a Tauri 2 application: Rust owns windows, commands, and OS
-integration, while the window and interface render in the Electron / Chromium runtime bundled
-with the installer. The desktop app manages a local Harness service and displays its web
-interface inside that window.
+DeepSeek Harness Desktop is a Tauri 2 app: Rust owns windows, commands, and system integration, while the bundled Electron / Chromium runtime renders windows and UI. The desktop manages a local Harness service and displays its web UI in a native window.
 
 {/* <!-- [Desktop architecture and process boundaries](/images/architecture-overview.webp) --> */}
 
-## Architecture diagram
+## Diagram
 
-This diagram shows the local runtime path: the desktop UI communicates with the Rust backend through Tauri commands. The backend manages a separate Harness service process, and the embedded client accesses it through a loopback address.
+The diagram shows the local path: the desktop UI talks to the Rust backend through Tauri commands, and the backend manages a separate Harness service process; the embedded client reaches that service via loopback.
 
 ```text
 +---------------------------+      +---------------------------+
@@ -26,7 +23,7 @@ This diagram shows the local runtime path: the desktop UI communicates with the 
 | +-----------+-----------+ |                    v
 +-------------|-------------+      +---------------------------+
               +------------------->| Local Harness service     |
-                 127.0.0.1:<port>  | Node.js / dsh             |
+                 127.0.0.1:<port>  | dsh (Node mode via Electron)|
                                    | Sessions, tools, plugins  |
                                    +-------------+-------------+
                                                  |
@@ -39,33 +36,32 @@ This diagram shows the local runtime path: the desktop UI communicates with the 
                           +----------------+          +----------------+
 ```
 
-IPC represents commands and events between the desktop UI and native backend. Local data includes profiles and sessions. Component boundaries are not security sandboxes: tools and plugins can still execute local code.
+IPC denotes command and event traffic between the desktop UI and the native backend; local data includes profiles and sessions. Component boundaries are not security sandboxes; tools and plugins can still execute local code.
 
-## Main layers
+## Layers
 
-| Layer | Technology | Responsibility |
+| Layer | Technology | Responsibilities |
 | --- | --- | --- |
-| Desktop UI | React 19, TypeScript, Vite, Tailwind CSS 4 | Setup, settings, profiles, plugins, updates, and native window states |
-| Window runtime | Electron (Chromium) with `tauri-runtime-electron` | Hosts desktop windows and webviews while Rust drives the event loop, commands, and ACL |
-| Native backend | Rust and Tauri 2 | Runtime discovery, downloads, service lifecycle, files, CLI integration, and OS APIs |
-| Harness service | Managed or compatible local `dsh` core | Sessions, tools, profiles, plugins, and the local web application |
-| Embedded client | Harness web UI at a loopback URL | The primary session experience inside the desktop window |
+| Desktop UI | React 19, TypeScript, Vite, Tailwind CSS 4 | Settings, profiles, plugins, updates, and window state |
+| Window runtime | Electron 44 (Chromium) with `tauri-runtime-electron` | Hosts desktop windows and webviews while Rust drives the event loop, commands, and ACL |
+| Native backend | Rust and Tauri 2 | Runtime discovery, downloads, service lifecycle, files, CLI, and system APIs |
+| Harness service | Managed or compatible local `dsh` core | Sessions, tools, profiles, plugins, and the local web app |
+| Embedded client | Harness web UI on a loopback URL | Main session experience inside the desktop window |
 
 ## Startup flow
 
 <Steps>
-  <Step title="Resolve configuration">Rust derives release or debug paths, the active profile, preferred core, and port.</Step>
-  <Step title="Prepare dependencies">Reuse compatible local tools or prepare managed Node.js, pnpm, and the core. First startup downloads missing dependencies over the network.</Step>
-  <Step title="Ensure plugins">Check and restore built-in plugins in the active profile before starting the service.</Step>
-  <Step title="Launch and probe Harness">The selected Node launches the Harness entry with `--profile <id> --port <port> --no-open`, then the backend waits for health.</Step>
-  <Step title="Load the client">Switch from setup or loading state to the local Harness UI. Default ports are `3080` for release and `3081` for debug; an occupied port can trigger fallback.</Step>
+  <Step title="Resolve configuration">Rust determines release or Debug paths, the active profile, preferred core, and port.</Step>
+  <Step title="Prepare dependencies">Reuses a compatible local toolchain or prepares managed npm, pnpm, and the core; Node is provided by the bundled Electron runtime in Node mode, and the first launch only downloads missing dependencies and cores.</Step>
+  <Step title="Ensure plugins">Before starting the service, checks and repairs built-in plugins in the active profile and seeds the default worktree and official plugin market bundles.</Step>
+  <Step title="Start and probe Harness">Starts the Harness entry with the Electron runtime (or a compatible local Node), passing `--profile <id> --port <port> --no-open`, then waits for the health check.</Step>
+  <Step title="Load the client">Switches the window from setup or loading state to the local Harness UI; ports default to `3080` for release and `3081` for Debug and can fall back when busy.</Step>
 </Steps>
 
 ## Trust boundaries
 
-The web client, Rust backend, Harness process, plugins, model providers, and opened workspace are separate components, not separate security sandboxes.
-Tauri commands narrow native capabilities; Harness tools and plugins can still execute local code with the user's permissions. Profiles are not operating-system sandboxes.
-Chromium's process sandbox isolates renderer processes only; it does not limit the user permissions held by plugins and the Harness process.
+The web client, Rust backend, Harness process, plugins, model providers, and workspaces are separate components but not independent security sandboxes.
+Tauri commands narrow the native capability surface; Harness tools and plugins still execute local code with the user's permissions, and profiles are not OS sandboxes.
+Chromium's process sandbox only isolates renderers; it does not restrict permissions held by plugins and the Harness process.
 
-Next, inspect [Runtime and data](./runtime-and-data) or the
-[Plugin system](./plugin-system).
+Continue with [Runtime and data](./runtime-and-data) or [Plugin system](./plugin-system).

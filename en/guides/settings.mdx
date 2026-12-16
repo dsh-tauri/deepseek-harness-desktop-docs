@@ -1,51 +1,77 @@
 ---
 title: Desktop settings
-description: Configure the local service, interface scale, CLI integration, profiles, plugins, and core engine.
+description: Configure application, appearance, profiles, plugins, cores, data, and environment (toolchain, CLI, proxy).
 ---
 
-Open **Running** in the desktop title bar. Model providers, tools, and agent behavior remain in the embedded Harness **Settings**. See [Appearance](./appearance) for colors, interface scale, terminal mode, and transparency.
+Open **Configuration** from the desktop title bar. Model providers, tools, and agent behavior remain in the embedded Harness **Settings**; themes, UI scaling, and transparency are covered in [Appearance](./appearance).
 
 <Frame>
-  <img src="/images/desktop-settings.png" alt="Desktop Configuration dialog open on Debug" />
+  <img src="/images/desktop-settings.png" alt="Application, appearance, profiles, plugins, core, data, and environment entries in the desktop configuration dialog" />
 </Frame>
+
+| Panel | Purpose |
+| --- | --- |
+| **Application** | Service status and address, host and port, language, launch at login, close behavior, and desktop update entry |
+| **Appearance** | Color palette, UI scaling, terminal mode, and native transparency / blur |
+| **Profiles** | Create, clone, switch, back up, restore, or delete Harness configuration environments |
+| **Plugins** | Inspect built-in and installed plugins, errors and recovery, install / upgrade / remove plugins, mount local directories, and toggle hot reload |
+| **Core** | Manage local and remote core versions, switch ASAR / directory format, migrate the managed dependency root, and update the local CLI core |
+| **Data** | Inspect `$DSH_HOME` and usage, preflight, migrate, or roll back the data directory |
+| **Environment** | Toolchain mode (Node / npm / pnpm), service memory limit, CLI integration, and proxy URL |
 
 ## Application
 
-| Setting or status | Purpose and when it applies |
+| Setting or status | Purpose and effect |
 | --- | --- |
-| Service address and connection status | View the actual address; local access by default, with preferred port `3080` |
-| Port | Restart Harness when prompted after saving; another available port may be used if it is busy |
-| Memory limit | Use automatic management or set Harness's Node.js heap limit (`1024`–`32768` MB); restart the service after changes |
-| Proxy address | Set an HTTP / HTTPS / SOCKS5 / SOCKS5H proxy for dependency downloads, update checks, and plugin metadata; leave it empty to use the system proxy |
-| CLI integration | Release builds enable the managed `dsh` shim by default; open a new terminal after changes |
-| Launch on login and close behavior | Closing the window hides it to the tray by default; you can change this to quit |
-| Versions, data directory, and logs | View running components, open directories, or copy diagnostic information |
+| Connection status and service URL | Shows the actual address; defaults to local `http://127.0.0.1:3080` |
+| Host and port | Change the listening port, then restart Harness when prompted; another free port may be used when busy |
+| Language | Switches the desktop shell language (Chinese, English, 한국어, Русский, and more) |
+| Launch at login | Starts the desktop app after signing in; independent from Harness auto-run settings |
+| Close behavior | By default closing the main window hides it to the tray; can be changed to quit |
+| Version and data directory | Inspect runtime components, open directories, or copy troubleshooting info |
+| Auto update | Check and download desktop updates; in-app updates are disabled for managed package installs |
 
-**Share** at the top provides LAN and public-tunnel sharing; advanced settings are in Harness **Settings → Remote access**. See [Mobile remote access](./mobile-remote-access) for steps and authorization boundaries, or [CLI integration](./cli-integration) for PATH and shell configuration changes.
+The top **Remote** menu switches between local, SSH remote machines, or remote devices and opens remote instances in a new window. Manage SSH machines in Harness **Settings → Servers**; see [Remote access](./remote-access).
+
+## Environment
+
+| Setting | Purpose and effect |
+| --- | --- |
+| Toolchain mode | Auto (prefer user environment), bundled runtime only for DSH, or always use the DSH bundled runtime |
+| Node / npm / pnpm | Shows source (user environment, selected toolchain, DSH fallback, etc.), compatibility, and actual paths; refresh detection when needed |
+| Service memory limit | Automatic or a Harness V8 heap limit (from `1024` MB, capped by the runtime); restart the service to apply |
+| CLI integration | Release builds enable the managed `dsh` shim by default; open a new terminal after changes |
+| Proxy URL | HTTP / HTTPS / SOCKS5 / SOCKS5H proxy for desktop downloads, updates, plugin metadata, and Harness and plugin subprocesses; includes connectivity testing |
+
+### Proxy
+
+- Leave empty to inherit system / environment proxies. Saved changes apply immediately to desktop requests and plugin installs, and to the Harness service process after its next start.
+- HTTP(S) proxies also apply to requests inside Harness; SOCKS5 / SOCKS5H only affects desktop requests and curl, git, pnpm subprocesses, while model APIs, MCP, the plugin market, and plugin-initiated requests inside Harness connect directly.
+- SOCKS5H resolves destination names via the proxy; loopback connections stay direct. The test only covers the desktop path.
 
 ## Profiles
 
-First installation uses the built-in `desktop` profile; `web` is Harness's own default profile. Profiles manage configuration, plugins, and patches, not operating system isolation.
+The first install uses the built-in `desktop` profile; `web` is Harness's own default profile. Profiles manage configuration, plugins, and patches but do not provide OS isolation.
 
-1. Create or clone a profile in **Profiles**, using a short ASCII name.
-2. Select it, confirm the switch, and restart the service when prompted.
-3. Back up before modifying or deleting it; prefer **Restore as New** to test recovery.
+1. Create or clone a profile in the **Profiles** panel using a short ASCII name.
+2. Select the target profile, confirm the switch, and restart the service when prompted.
+3. Create a backup before modifying or deleting; prefer **Restore as new profile** to test recovery.
 
 <Warning>
-  Resetting, deleting, or restoring over a profile changes its data. Back up first and confirm the recovery scope. Profile backups do not replace workspace or complete session-data backups.
+  Reset, delete, or overwrite-restore changes profile data. Back up first and confirm the scope; profile backups cannot replace workspace or full session backups.
 </Warning>
 
-## Data directory
+## Data
 
-Use **Data Directory** for disk usage, preflight checks, migration, and rollback; see [Data management](./data-management) for steps. See [Profiles and cores](./profiles-and-cores) for profile configuration and migration.
+In the **Data** panel you can inspect the directory and usage, and preflight, migrate, or roll back the data directory. See [Data management](./data-management) and [Profiles and cores](./profiles-and-cores).
 
-## Plugins and core engine
+## Plugins and core
 
 | Panel | Common actions |
 | --- | --- |
-| **Plugins** | Inspect sources, versions, and errors; install, upgrade, or remove optional plugins, or mount a local plugin directory and enable hot reload |
-| **Core Engine** | Download compatible versions, select a source, and switch; the desktop and Harness core update separately |
+| **Plugins** | Inspect source, version, and errors; install, upgrade, or remove optional plugins, disable built-in plugins, or mount a local plugin directory with hot reload |
+| **Core** | Download compatible versions, switch local / prebuilt sources and ASAR format, migrate the managed dependency root, and inspect remote machine cores |
 
-Do not delete a profile or core as the first troubleshooting step. Copy logs first and determine whether the issue concerns dependencies, a plugin, the service, or a model.
+Do not delete profiles or cores as a first troubleshooting step. Copy logs first and determine whether the problem is dependencies, plugins, the service, or models.
 
-See [Profiles and cores](./profiles-and-cores) for version and profile details or [Data, privacy, and security](../help/data-and-privacy) for storage locations.
+See [Profiles and cores](./profiles-and-cores) for versions and profiles, and [Data, privacy, and security](../help/data-and-privacy) for storage locations.

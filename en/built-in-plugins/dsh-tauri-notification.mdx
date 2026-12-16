@@ -1,33 +1,33 @@
 ---
 title: Native notifications
-description: Configure desktop notifications for completed turns, permission approvals, and questions.
+description: Configure desktop notifications for turn completion, permission approvals, and questions.
 ---
 
-`dsh-tauri-notification` sends Harness events through the native desktop notification bridge. Adjust reminders and sounds in **Settings**.
+`dsh-tauri-notification` hands Harness events to the desktop native notification bridge; adjust reminders and sounds in the notification section in **Settings**.
 
 ## Notification settings
 
 | Setting | Behavior |
 | --- | --- |
-| Completed turns | Never, only when not focused (default), or always |
-| Permission approvals / questions | Separate switches, on by default; not disabled by “Never” for completed turns |
-| Not focused | The window is in the background, or you are viewing another session |
-| Sound | Default, classic, none, or custom |
-| Custom sound | Audio file up to `512 KB`; removing it restores the default sound |
+| Turn complete | Never, only when unfocused (default), always |
+| Permission approvals / questions | Toggle separately; on by default and not disabled by "Never" for completion |
+| Unfocused | The window is in the background or viewing another session |
+| Sound | Default, classic, none, custom |
+| Custom sound | Audio file up to `512 KB`; removing it falls back to the default sound |
 
-By default, reminders are suppressed when the window is foregrounded and you are viewing the matching session. “Always” removes this suppression.
+When the window is focused on the matching session, reminders are suppressed by default. Choosing "Always" removes that suppression.
 
-## Handle a notification
+## Handling notifications
 
 - Click a notification to return to its session.
-- Where supported, approve, reject, or answer directly; Windows supports text replies inside notifications.
-- If the platform or action does not support this, complete the action in the session UI.
-- Stale approvals and questions do not submit old answers; multi-question forms collect all answers before submission.
+- Approve, reject, or answer directly when the system supports it; Windows supports text replies in notifications.
+- Complete the action in the session UI when the platform or action is unavailable.
+- Stale approvals or questions are never submitted with old answers; multi-question surveys wait until all answers are collected.
 
 ## Data and boundaries
 
-- Settings and custom sound data use the current Chromium window's `dsh-tauri-notification` local storage namespace, not a separate backup file.
-- Clicks and actions depend on the desktop bridge, host service, and session APIs. OS notification policies may still suppress delivery.
-- Notifications may show response summaries, commands, or questions. Consider sensitive content on shared screens and lock screens.
+- Settings and custom sounds live in the `dsh-tauri-notification` local storage namespace of the current Chromium window, not in a standalone backup file.
+- Clicking and actions depend on the desktop notification bridge, host services, and session API; OS notification policies can still suppress notifications.
+- Notifications may reveal answer summaries, commands, or questions. Mind sensitive content on shared screens or lock screens.
 
 [Settings guide](../guides/settings) · [Source](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages/builtin-plugin-notification)

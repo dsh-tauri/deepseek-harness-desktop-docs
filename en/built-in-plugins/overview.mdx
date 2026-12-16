@@ -1,54 +1,39 @@
 ---
 title: Built-in plugins overview
-description: Understand the first-party desktop plugins shipped with DeepSeek Harness Desktop and their boundaries.
+description: Learn about the first-party desktop plugins shipped with DeepSeek Harness Desktop and their scope.
 ---
 
-The desktop currently ships 13 first-party plugins as resources. Startup checks restore missing or inconsistent copies.
+The desktop currently ships 8 first-party plugins with its resources; missing or mismatched copies are checked and repaired before startup.
 
 <Note>
-  The recommended core is **0.2.1-rc.5**, and the declared compatibility minimum is **0.2.1-rc.1**. Built-in plugins all require `dsh >= 0.2.1-rc.1`; a locally installed core below that minimum is not activated.
+  The current minimum supported core is **0.3.0-alpha.1**, and only the 0.3 series is supported; no fixed recommended core is declared. Built-in plugins require compatibility with that baseline, and older locally installed cores are not activated.
 </Note>
 
-{/* <!-- [The current built-in plugins and their relationships](/images/built-in-plugins-overview.webp) --> */}
+{/* <!-- [Current built-in plugins and their dependencies](/images/built-in-plugins-overview.webp) --> */}
 
 ## Plugin list
 
 <CardGroup cols={2}>
+  <Card title="DSH Tailwind" icon="palette" href="./dsh-taiwind">
+    Shared Tailwind CSS layer for plugin UIs.
+  </Card>
   <Card title="DSH Tauri" icon="arrows-left-right" href="./dsh-tauri">
-    Desktop bridge, navigation, and panel entries.
+    Desktop bridge, native features, and panel entry.
   </Card>
   <Card title="DSH Tauri UI" icon="sidebar" href="./dsh-tauri-ui">
-    Desktop settings with capability-based fallback.
+    Desktop settings sidebar, sections, and shared UI components.
   </Card>
-  <Card title="Mobile interface" icon="mobile-screen" href="./dsh-tauri-mobile-ui">
-    Touch-adapted sidebar, input, and settings for phone browsers.
+  <Card title="DSH Tauri Extension" icon="puzzle-piece" href="./dsh-tauri-extension">
+    Manage DSH skills from the plugins page.
   </Card>
-  <Card title="Third-party kernels" icon="microchip" href="./dsh-tauri-kernel">
-    Migrated: local Codex and Claude Code entries now come from the DSH Third Kernel community preset.
+  <Card title="DSH Tauri Archive" icon="archive" href="./dsh-tauri-archive">
+    Conversation archiving and restoration.
   </Card>
-  <Card title="Worktree" icon="code-branch" href="./dsh-tauri-worktree">
-    Isolated Git worktrees; checkout needs explicit user approval.
+  <Card title="DSH Tauri Model" icon="sliders" href="./dsh-tauri-model">
+    Model providers, models, and parameter configuration.
   </Card>
-  <Card title="Extensions" icon="puzzle-piece" href="./dsh-tauri-extension">
-    Plugin management, skills, skill sources, and MCP management.
-  </Card>
-  <Card title="Scheduled tasks" icon="calendar" href="./dsh-tauri-scheduler">
-    Scheduled tasks, independent sessions, and run history.
-  </Card>
-  <Card title="Archive" icon="archive" href="./dsh-tauri-archive">
-    Chat archiving, restoration, and confirmed deletion.
-  </Card>
-  <Card title="Pet" icon="cat" href="./dsh-tauri-pet">
-    Pet resources and session activity states.
-  </Card>
-  <Card title="Context menu" icon="ellipsis" href="./dsh-tauri-rightclick">
-    Context actions for sessions, workspaces, text, and links.
-  </Card>
-  <Card title="Model configuration" icon="sliders" href="./dsh-tauri-model">
-    Providers, models, and endpoint compatibility settings.
-  </Card>
-  <Card title="Remote access" icon="server" href="./dsh-tauri-remote">
-    SSH connections and sync, LAN sharing, and public tunnels.
+  <Card title="DSH Tauri Remote" icon="server" href="./dsh-tauri-remote">
+    SSH remote machine connections, sync, and remote core management.
   </Card>
   <Card title="DSH Tauri Notification" icon="bell" href="./dsh-tauri-notification">
     Turn completion, approval, and question notifications.
@@ -57,9 +42,9 @@ The desktop currently ships 13 first-party plugins as resources. Startup checks 
 
 ## Distribution and permissions
 
-- The current desktop `plugins.built-in` manifest is authoritative; `dsh-tauri-kernel`, `dsh-tauri-ssh`, and others moved to the `depercated` list and are no longer shipped.
-- Community presets are installed separately; the Extensions plugin tab is only an entry point to the Harness built-in plugin page and has no marketplace.
-- The plugin marketplace comes from the `dshmarket` preset, not a built-in capability.
-- "Built in" adds no OS sandbox. Harness and plugins can still execute local code.
+- The manifest's `plugins.built-in` is authoritative; `dsh-tauri-kernel`, `dsh-tauri-ssh`, `dsh-tauri-scheduler`, `dsh-tauri-mobile-ui`, `dsh-tauri-worktree`, `dsh-tauri-pet`, `dsh-tauri-rightclick`, and others are in the `depercated` list and are removed from the active profile at startup.
+- Community presets are installed separately; built-in plugins can be disabled in desktop **Configuration → Plugins** and are not offered by the preset wizard.
+- The default `desktop` profile enables the official plugin market bundle with its default index; the community market `DSH Market` remains an optional preset.
+- "Built-in" does not add an OS sandbox. Harness and plugins can still execute local code.
 
-[Plugin management](../guides/plugins) · [Current source](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages)
+[Plugins](../guides/plugins) · [Current source](https://github.com/dsh-tauri/deepseek-harness-desktop/tree/main/packages)

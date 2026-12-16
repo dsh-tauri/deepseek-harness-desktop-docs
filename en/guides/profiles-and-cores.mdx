@@ -1,35 +1,35 @@
 ---
 title: Profiles and cores
-description: Separate Harness configuration with profiles and choose the active core.
+description: Isolate Harness configuration with profiles, choose the active core, and switch between ASAR and directory formats.
 ---
 
-[Profile](https://deepseek-harness.github.io/deepseek-harness/reference/#profile-%E4%B8%8E%E7%BB%84%E5%90%88%E5%8C%85) defines the configuration, plugin, and patch environment. The core determines which Harness version runs the local service.
+A [Profile](https://deepseek-harness.github.io/deepseek-harness/reference/#profile-%E4%B8%8E%E7%BB%84%E5%90%88%E5%8C%85) determines the configuration, plugin, and patch environment; the core determines which Harness version the local service runs.
 
 ## Choose a profile
 
-First installation creates and uses the built-in `desktop` profile, which cannot be deleted; `web` is Harness's own default profile. Other profiles live under `$DSH_HOME/profiles/<id>`. Session data lives outside profiles, so switching profiles does not isolate all session history.
+The first install creates and uses the built-in `desktop` profile (not deletable) and enables the official worktree and official plugin market bundles by default; `web` is Harness's own default profile. Other profiles live under `$DSH_HOME/profiles/<id>`; session data lives outside profiles, so switching does not isolate all history.
 
 1. Create or clone a profile in desktop **Configuration → Profiles**.
-2. Pause active tasks and record workspaces and uncommitted changes.
-3. Switch profiles, restart when prompted, and check models and plugins.
+2. Pause active tasks and note workspaces and uncommitted changes.
+3. Switch the profile, restart when prompted, and verify models and plugins.
 
 <Frame>
   <img src="/images/profiles-cores-profile.png" alt="Profile settings" />
 </Frame>
 
-Back up before deleting, resetting, or restoring over a profile. Profile backups cover only the current profile, not workspaces or complete session data outside it. Credentials are excluded by default; treat backups as sensitive files if you include them.
+Back up before deleting, resetting, or overwrite-restoring. Profile backups cover only the current profile, excluding workspaces and full sessions outside it; credentials are excluded by default and must be protected when included. You can restore a backup, restore it as a new profile, or export a recovery archive including sessions and shared storage.
 
-## Migrate profile data
+## Profile data migration
 
-When the official core has a cross-version upgrade, the desktop recommends a new profile, but that new profile loses plugins and related configuration. Choose **Migrate profile data** in Profiles to move plugins and profile data safely.
+When the official core has a cross-version upgrade, the desktop recommends a new profile, which would lose plugins and related configuration; use **Profile data migration** in the profile panel to move plugins and profile data safely.
 
 <Frame>
-  <img src="/images/profiles-migration.png" alt="Profile data migration in desktop Profile settings" />
+  <img src="/images/profiles-migration.png" alt="Profile data migration" />
 </Frame>
 
 ## Choose a core
 
-Cores come from every version published in the official GitHub [Releases](https://github.com/deepseek-ai/deepseek-harness/releases) and are packaged automatically by [deepseek-harness-pkg](https://github.com/dsh-tauri/deepseek-harness-pkg). Different cores affect plugin compatibility.
+Cores come from official GitHub [Releases](https://github.com/deepseek-ai/deepseek-harness/releases) and are packaged and published by [deepseek-harness-pkg](https://github.com/dsh-tauri/deepseek-harness-pkg); different cores affect plugin compatibility.
 
 <Frame>
   <img src="/images/profiles-cores-core.png" alt="Harness core versions and download actions" />
@@ -37,21 +37,27 @@ Cores come from every version published in the official GitHub [Releases](https:
 
 | Source | Purpose |
 | --- | --- |
-| Automatic | With no explicit choice, prefer a compatible local CLI core; otherwise use the prebuilt core |
-| Local | Use a local Harness installation detected by the desktop that meets the minimum version |
-| App | Use a prebuilt distribution downloaded by the desktop, or the core bundled with the offline installer |
+| Auto | Uses a compatible local CLI core when one exists, otherwise the prebuilt core |
+| Local | Uses a detected local Harness within the 0.3 series baseline; can update the local core directly |
+| App | Uses a prebuilt distribution downloaded by the desktop or bundled in the offline package |
 
-The current recommended core is `0.2.1-rc.5`; the minimum accepted version is `0.2.1-rc.1`. A local core below the minimum is skipped and the prebuilt core is used instead; upgrading the local core restores local priority automatically. Desktop and plugin compatibility rules still filter the version list; not every upstream version is guaranteed to work.
+The current baseline is **0.3.0-alpha.1** and only the 0.3 series is supported; no fixed recommended core is declared. An incompatible local core is skipped in favor of the prebuilt core and local priority returns after it is upgraded. The version list is still filtered by desktop and plugin compatibility rules and does not guarantee arbitrary upstream versions.
+
+In **Advanced options** of the **Core** panel you can also:
+
+- Switch the core format between **ASAR archive** (default, downloaded from release assets) and a local npm directory; bundled cores are read-only builds and cannot switch format.
+- Migrate the managed dependency root to another disk and watch migration progress and verification; resource dependencies pinned by the offline Bundle cannot be migrated.
+- In the remote-machine area, inspect each connected machine's current core and profiles and download a compatible version (activation is shown read-only).
 
 ## Before switching or upgrading
 
-1. Finish or pause tool tasks, back up the profile, and check repository status.
-2. Choose a compatible core; follow any prompt to use a separate version profile.
-3. Wait for the service to restart, then check session connection, models, and plugins.
-4. If errors occur, preserve logs and try an installed compatible version before deleting data.
+1. Finish or pause active tool tasks, back up the profile, and check repository state.
+2. Choose a compatible core; follow prompts if a separate version profile is needed.
+3. Wait for the service restart and verify session connectivity, models, and plugins.
+4. On errors, keep the logs first and try an installed compatible version instead of deleting data.
 
 <Warning>
-  Profiles and plugins run with the process's granted permissions. Use a separate user, container, or virtual machine to test untrusted plugins.
+  Profiles and plugins still run with the process's permissions. Testing untrusted plugins requires real isolation such as a separate user, container, or virtual machine.
 </Warning>
 
 Continue with [Plugins](./plugins) or [Updates](./updates).

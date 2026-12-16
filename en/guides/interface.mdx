@@ -3,41 +3,45 @@ title: Interface tour
 description: Find sessions, model settings, desktop configuration, logs, and window controls.
 ---
 
-The **Harness workspace** inside the window handles agent tasks; the native **desktop shell** manages the local service and system integration. Choose the entry point for your task.
+The **Harness workspace** inside the window handles agent tasks; the native **desktop shell** handles the local service, cores, and system integration. Pick entries by task.
 
 <Frame>
   <img src="/images/workspaces-sessions.png" alt="Desktop shell and embedded Harness workspace" />
 </Frame>
 
-## Common entry points
+## Common entries
 
-| Task | Where to go |
+| Goal | Where |
 | --- | --- |
-| Select a workspace, create a session, or send a task | Harness sidebar and composer |
-| Switch models or manage tools, Skills, or MCP | Harness **Settings** |
+| Choose a workspace, create a session, send a task | Harness sidebar and composer |
+| Switch models, manage tools, Skills, or MCP | Harness **Settings** and the plugins page |
 | Review tool activity, approvals, and results | Current Harness session |
-| Configure the app, profiles, plugins, or core | **Configuration** in the desktop title bar |
-| Copy runtime logs | **Help → Run logs** |
+| Configure application, appearance, profiles, plugins, core, data, or environment | Desktop title bar **Configuration** |
+| Switch local, SSH remote, or remote devices | Top **Remote** menu |
+| Copy runtime logs | **Help → Runtime logs** |
 | Check desktop updates | **Help → Check for updates** |
-| View desktop version and source | **Help → About Desktop** |
+| See desktop version and source | **Help → About Desktop** |
 
-The top bar also provides sidebar, back, forward, and window controls. On macOS, use the native menu and traffic-light buttons.
+The top bar also provides sidebar, back, forward, and window controls; macOS has the native menu and traffic lights.
 
 ## Desktop configuration
 
 <Frame>
-  <img src="/images/desktop-settings.png" alt="Desktop Configuration dialog with Debug, Profiles, Plugins, and Core panels" />
+  <img src="/images/desktop-settings.png" alt="Application, appearance, profiles, plugins, core, data, and environment panels in the desktop configuration dialog" />
 </Frame>
 
 | Panel | Purpose |
 | --- | --- |
-| **Application** | Service address and status, port, memory, zoom, CLI integration, launch on login, close behavior, versions, and data directory |
-| **Profiles** | Create, clone, switch, back up, or delete a Harness configuration environment |
-| **Plugins** | Inspect installed plugins, errors, and recovery actions; manage optional plugins |
-| **Core Engine** | Download, switch, or remove compatible Harness cores |
+| **Application** | Service status and address, host and port, language, launch at login, close behavior, version and data directories |
+| **Appearance** | Palette, UI scaling, terminal mode, and native transparency / blur |
+| **Profiles** | Create, clone, switch, back up, or delete Harness configuration environments |
+| **Plugins** | Inspect installed plugins, errors and recovery, and manage built-in, preset, and local plugins |
+| **Core** | Download, switch, or remove compatible Harness cores, switch ASAR / directory format, and migrate the dependency root |
+| **Data** | Inspect and migrate `$DSH_HOME` |
+| **Environment** | Toolchain, memory limit, CLI integration, and proxy |
 
 <Note>
-  Closing the main window hides it to the tray by default, leaving the service running. Change this to quit in **Application**. Profiles separate configuration and plugins; they are not operating system sandboxes.
+  By default closing the main window hides it to the tray while the service keeps running; change it to quit in the **Application** panel. Profiles separate configuration and plugins but are not OS sandboxes.
 </Note>
 
-See [Desktop settings](./settings) for options or [Workspaces and sessions](./workspaces-and-sessions) for the task workflow.
+See [Desktop settings](./settings) for options, [Workspaces and sessions](./workspaces-and-sessions) for task flow, and [Remote access](./remote-access) for remote connections.
